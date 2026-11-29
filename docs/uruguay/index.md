@@ -79,6 +79,10 @@ Ver en GitHub
 https://uy.dolarapi.com
 ```
 
+## Otras fuentes
+
+[Cambio Uruguay](https://api.cambio-uruguay.com/api-docs) también disponibiliza cotizaciones de Uruguay, con mayor variedad de datos: casas de cambio, históricos y series regionales.
+
 <llm-only>
 
 ## Guía para agentes — Uruguay
