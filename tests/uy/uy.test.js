@@ -6,23 +6,27 @@ describe('uy.dolarapi.com', () => {
     const cotizaciones = await extraer()
 
     expect(Array.isArray(cotizaciones)).toBe(true)
+    expect(cotizaciones.length).toBeGreaterThan(0)
 
-    if (cotizaciones.length > 0) {
-      cotizaciones.forEach((cotizacion) => {
-        expect(cotizacion).toBeTypeOf('object')
-        expect(cotizacion.moneda).toBeTypeOf('string')
-        expect(cotizacion.nombre).toBeTypeOf('string')
-        expect(cotizacion.fechaActualizacion).toBeTypeOf('object')
+    const dolar = cotizaciones.find(cotizacion => cotizacion.moneda === 'USD')
 
-        if (cotizacion.compra)
-          expect(cotizacion.compra).toBeTypeOf('number')
+    expect(dolar?.compra).toBeTypeOf('number')
+    expect(dolar?.venta).toBeTypeOf('number')
 
-        if (cotizacion.venta)
-          expect(cotizacion.venta).toBeTypeOf('number')
+    cotizaciones.forEach((cotizacion) => {
+      expect(cotizacion).toBeTypeOf('object')
+      expect(cotizacion.moneda).toBeTypeOf('string')
+      expect(cotizacion.nombre).toBeTypeOf('string')
+      expect(cotizacion.fechaActualizacion).toBeTypeOf('object')
 
-        expect(cotizacion.compra || cotizacion.venta).toBeTruthy()
-      })
-    }
+      if (cotizacion.compra)
+        expect(cotizacion.compra).toBeTypeOf('number')
+
+      if (cotizacion.venta)
+        expect(cotizacion.venta).toBeTypeOf('number')
+
+      expect(cotizacion.compra || cotizacion.venta).toBeTruthy()
+    })
   }, {
     timeout: 10000,
   })

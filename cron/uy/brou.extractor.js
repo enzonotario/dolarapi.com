@@ -31,9 +31,7 @@ async function obtenerRespuesta() {
     },
   })
 
-  const decodificado = decodeURIComponent(buscarPortlet.data.replace(/\\x/g, '%'))
-
-  const portletPath = decodificado.match(/\/c\/portal\/render_portlet\?p_l_id=\d+&p_p_id=cotizacion\w+&p_p_lifecycle=0&p_t_lifecycle=0/)
+  const portletPath = extraerRutaPortlet(buscarPortlet.data)
 
   if (!portletPath) {
     logError(grupo({
@@ -47,6 +45,22 @@ async function obtenerRespuesta() {
   const respuesta = await axios.get(portletURL)
 
   return respuesta.data
+}
+
+function extraerRutaPortlet(html) {
+  const coincidencia = html.match(/refreshURL:\s*'([^']*p_p_id(?:=|\\x3d)cotizacion[^']*)'/)
+
+  if (!coincidencia)
+    return
+
+  const ruta = coincidencia[1].replace(/\\x([0-9A-Fa-f]{2})/g, (_, hex) => {
+    return String.fromCharCode(Number.parseInt(hex, 16))
+  })
+
+  if (!ruta.startsWith('/c/portal/render_portlet'))
+    return
+
+  return ruta
 }
 
 function extraerCotizaciones(data) {
