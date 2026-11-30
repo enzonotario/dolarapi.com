@@ -9715,8 +9715,16 @@
     "fuente": "paralelo",
     "compra": null,
     "venta": null,
-    "promedio": 1158.586095,
+    "promedio": 1145.56505,
     "fecha": "2026-11-30",
+    "moneda": "EUR"
+  },
+  {
+    "fuente": "oficial",
+    "compra": null,
+    "venta": null,
+    "promedio": 1012.5130839,
+    "fecha": "2026-12-01",
     "moneda": "EUR"
   }
 ]
