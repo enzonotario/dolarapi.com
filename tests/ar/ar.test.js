@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { extraerAmbito } from '@/ar/acciones/extraccion/extraerAmbito.js'
-import { extraerExchanges } from '@/ar/acciones/extraccion/extraerExchanges.js'
 import { extraerInvertirOnline } from '@/ar/acciones/extraccion/extraerInvertirOnline.js'
 import { extraerCotizaciones } from '@/ar/bna.extractor.js'
 import { extraerDolares } from '@/ar/dolarhoy.dolares.extractor.js'
@@ -96,32 +95,6 @@ describe(
         expect(dolarBna).not.toBeUndefined()
         expect(dolarBna.nombre).toBe('BNA')
       }
-    })
-
-    it('extraerExchanges', async () => {
-      const cotizaciones = await extraerExchanges()
-
-      expect(cotizaciones.length).toBeGreaterThan(0)
-
-      cotizaciones.forEach((cotizacion) => {
-        expect(cotizacion).toBeTypeOf('object')
-        expect(cotizacion.exchange).toBeTypeOf('string')
-        expect(Array.isArray(cotizacion.par)).toBe(true)
-        expect(cotizacion.fechaActualizacion).toBeTypeOf('object')
-      })
-
-      const exchangesEsperados = [
-        'belo',
-        'fiwind',
-        'dolarapp',
-        'satoshitango',
-        'lemon',
-      ]
-
-      exchangesEsperados.forEach((exchange) => {
-        const cotizacion = cotizaciones.find(c => c.exchange === exchange)
-        expect(cotizacion).not.toBeUndefined()
-      })
     })
   },
   {

@@ -27,23 +27,15 @@ const regions = [
   'colombia',
 ]
 
-const llms = [
-  ...regions.map(slug => ({
-    specPath: fileURLToPath(new URL(
-      slug === 'argentina' ? '../public/openapi.json' : `../public/${slug}/openapi.json`,
-      import.meta.url,
-    )),
-    operationRoute: `${slug}/operations/{operationId}`,
-    introductionRoute: `${slug}/index`,
-    openapiUrl: slug === 'argentina' ? '/docs/openapi.json' : `/docs/${slug}/openapi.json`,
-  })),
-  {
-    title: 'Exchanges',
-    specPath: fileURLToPath(new URL('../public/exchanges/openapi.json', import.meta.url)),
-    operationRoute: 'argentina/exchanges/monedas/{operationId}',
-    openapiUrl: '/docs/exchanges/openapi.json',
-  },
-]
+const llms = regions.map(slug => ({
+  specPath: fileURLToPath(new URL(
+    slug === 'argentina' ? '../public/openapi.json' : `../public/${slug}/openapi.json`,
+    import.meta.url,
+  )),
+  operationRoute: `${slug}/operations/{operationId}`,
+  introductionRoute: `${slug}/index`,
+  openapiUrl: slug === 'argentina' ? '/docs/openapi.json' : `/docs/${slug}/openapi.json`,
+}))
 
 export default defineConfig({
   title: 'DolarApi.com',

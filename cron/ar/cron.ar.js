@@ -2,7 +2,6 @@ import tryToCatch from 'try-to-catch'
 import { cronAmbito } from '@/ar/comandos/ambito.cron.js'
 import { cronCotizaciones } from '@/ar/comandos/cotizaciones.cron.js'
 import { cronDolares } from '@/ar/comandos/dolares.cron.js'
-import { cronExchanges } from '@/ar/comandos/exchanges.cron.js'
 import { grupo, logError } from '@/log.js'
 
 export default async function () {
@@ -33,14 +32,6 @@ export default async function () {
   if (errorAmbito) {
     logError(log, errorAmbito, {
       comando: 'cronAmbito',
-    })
-  }
-
-  const [errorExchanges] = await tryToCatch(cronExchanges)
-
-  if (errorExchanges) {
-    logError(log, errorExchanges, {
-      comando: 'cronExchanges',
     })
   }
 

@@ -41,19 +41,6 @@ export const fuentesComunes = {
   brou: '[BROU](https://www.brou.com.uy/web/guest/cotizaciones)',
 }
 
-export const fuentesPorExchange = {
-  belo: '[Belo](https://www.belo.app/)',
-  fiwind: '[Fiwind](https://www.fiwind.io/)',
-  dolarapp: '[DolarApp](https://dolarapp.com/)',
-  satoshitango: '[Satoshi Tango](https://www.satoshitango.com/)',
-  prex: '[Prex](https://www.prexcard.com/)',
-  lemon: '[Lemon Cash](https://www.lemon.me/)',
-  plus: '[Plus](https://www.plus.com.ar/)',
-  astropay: '[AstroPay](https://www.astropay.com/)',
-}
-
-export const fuentesExchangesListado = Object.values(fuentesPorExchange)
-
 export const fuentesPorRegion = {
   ar: {
     'get-dolares': [fuentesComunes.dolarHoy, fuentesComunes.bnaAmbito],
@@ -159,13 +146,6 @@ export const rutasOpenapiPorRegion = {
   mx: '../../docs/public/mexico/openapi.json',
   bo: '../../docs/public/bolivia/openapi.json',
   uy: '../../docs/public/uruguay/openapi.json',
-}
-
-export function fuentesParaExchanges(exchangeIds) {
-  return exchangeIds
-    .map(id => fuentesPorExchange[id])
-    .filter(Boolean)
-    .filter((valor, indice, arreglo) => arreglo.indexOf(valor) === indice)
 }
 
 export function aplicarFuentesASpec(spec, fuentes) {

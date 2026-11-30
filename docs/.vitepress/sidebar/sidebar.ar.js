@@ -1,6 +1,4 @@
 import { useSidebar } from 'vitepress-openapi'
-import { useOpenapi } from 'vitepress-openapi/client'
-import exchangesSpec from '../../public/exchanges/openapi.json'
 import { useRegion } from '../theme/composables/useRegion.js'
 import { addRegionPrefixToSidebarItems, setRegionForSidebar } from './sidebar.utils.js'
 
@@ -36,9 +34,6 @@ function getCotizacionActualItems() {
     },
   ]
 }
-
-const exchangesOpenapi = useOpenapi({ spec: exchangesSpec })
-const exchangesSpecTags = exchangesOpenapi.getOperationsTags()
 
 export default function () {
   return [
@@ -91,24 +86,6 @@ export default function () {
           ],
         },
       ],
-    },
-    {
-      text: 'Cotización Exchanges',
-      items: [
-        useSidebar({
-          spec: exchangesSpec,
-          linkPrefix: '/argentina/exchanges/',
-        }).generateSidebarGroup({
-          tag: 'Exchanges',
-        }),
-        ...useSidebar({
-          spec: exchangesSpec,
-          linkPrefix: '/argentina/exchanges/monedas/',
-        }).generateSidebarGroups({
-          tags: exchangesSpecTags.filter(tag => tag !== 'Exchanges'),
-        }),
-      ],
-      collapsed: true,
     },
     addRegionPrefixToSidebarItems(region.prefix, sidebar.generateSidebarGroup({
       tag: 'API',

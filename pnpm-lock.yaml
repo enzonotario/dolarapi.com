@@ -51,9 +51,6 @@ catalogs:
     cheerio:
       specifier: 1.0.0-rc.12
       version: 1.0.0-rc.12
-    collect.js:
-      specifier: ^4.36.1
-      version: 4.36.1
     cors:
       specifier: ^2.8.6
       version: 2.8.6
@@ -186,9 +183,6 @@ importers:
       cheerio:
         specifier: 'catalog:'
         version: 1.0.0-rc.12
-      collect.js:
-        specifier: 'catalog:'
-        version: 4.36.1
       cors:
         specifier: 'catalog:'
         version: 2.8.6
@@ -2774,9 +2768,6 @@ packages:
 
   code-block-writer@10.1.1:
     resolution: {integrity: sha512-67ueh2IRGst/51p0n6FvPrnRjAGHY5F8xdjkgrYE7DDzpJe6qA07RYQ9VcoUeo5ATOjSOiWpSL3SWBRRbempMw==}
-
-  collect.js@4.36.1:
-    resolution: {integrity: sha512-jd97xWPKgHn6uvK31V6zcyPd40lUJd7gpYxbN2VOVxGWO4tyvS9Li4EpsFjXepGTo2tYcOTC4a8YsbQXMJ4XUw==}
 
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
@@ -8033,8 +8024,6 @@ snapshots:
   clsx@2.1.1: {}
 
   code-block-writer@10.1.1: {}
-
-  collect.js@4.36.1: {}
 
   color-convert@2.0.1:
     dependencies:
