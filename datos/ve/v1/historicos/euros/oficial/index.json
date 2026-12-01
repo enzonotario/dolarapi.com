@@ -7526,5 +7526,13 @@
     "promedio": 1012.5130839,
     "fecha": "2026-12-01",
     "moneda": "EUR"
+  },
+  {
+    "fuente": "oficial",
+    "compra": null,
+    "venta": null,
+    "promedio": 1012.29243472,
+    "fecha": "2026-12-02",
+    "moneda": "EUR"
   }
 ]
