@@ -3,10 +3,10 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1591.15,
-    "venta": 1645.02,
-    "fechaActualizacion": "2026-12-02T11:48:00.000Z",
-    "variacion": 0.21
+    "compra": 1587.87,
+    "venta": 1641.79,
+    "fechaActualizacion": "2026-12-02T13:51:00.000Z",
+    "variacion": 0.01
   },
   {
     "moneda": "USD",
@@ -14,26 +14,26 @@
     "nombre": "Blue",
     "compra": 1650,
     "venta": 1670,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z",
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z",
     "variacion": 0.3
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1650.7,
-    "venta": 1650.7,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z",
+    "compra": 1651.53,
+    "venta": 1651.53,
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z",
     "variacion": -0.4
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1742.8,
-    "venta": 1742.8,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z",
-    "variacion": -0.5
+    "compra": 1745.37,
+    "venta": 1745.37,
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z",
+    "variacion": -0.4
   },
   {
     "moneda": "USD",
@@ -48,10 +48,10 @@
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1738.32,
-    "venta": 1738.32,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z",
-    "variacion": 0.07
+    "compra": 1737.32,
+    "venta": 1737.32,
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z",
+    "variacion": -0.01
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1595,
     "venta": 2138.5,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z",
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z",
     "variacion": 0.3
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1595,
     "venta": 1645,
     "variacion": 0.3,
-    "fechaActualizacion": "2026-12-02T13:00:00.000Z"
+    "fechaActualizacion": "2026-12-02T14:00:00.000Z"
   }
 ]
