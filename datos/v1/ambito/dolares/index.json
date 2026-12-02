@@ -3,10 +3,10 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1587.87,
-    "venta": 1641.79,
-    "fechaActualizacion": "2026-12-02T13:51:00.000Z",
-    "variacion": 0.01
+    "compra": 1589.66,
+    "venta": 1643.53,
+    "fechaActualizacion": "2026-12-02T15:52:00.000Z",
+    "variacion": 0.12
   },
   {
     "moneda": "USD",
@@ -14,61 +14,61 @@
     "nombre": "Blue",
     "compra": 1650,
     "venta": 1670,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z",
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z",
     "variacion": 0.3
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1651.88,
-    "venta": 1651.88,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z",
-    "variacion": -0.4
+    "compra": 1653.76,
+    "venta": 1653.76,
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z",
+    "variacion": -0.24
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1745.61,
-    "venta": 1745.61,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z",
+    "compra": 1744.8,
+    "venta": 1744.8,
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z",
     "variacion": -0.4
   },
   {
     "moneda": "USD",
     "casa": "mayorista",
     "nombre": "Mayorista",
-    "compra": 1608,
-    "venta": 1617,
-    "fechaActualizacion": "2026-12-02T14:53:00.000Z",
-    "variacion": 0
+    "compra": 1606,
+    "venta": 1615,
+    "fechaActualizacion": "2026-12-02T15:50:00.000Z",
+    "variacion": -0.12
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1739.5,
-    "venta": 1739.5,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z",
-    "variacion": 0.02
+    "compra": 1738.9,
+    "venta": 1738.9,
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z",
+    "variacion": -0.05
   },
   {
     "moneda": "USD",
     "casa": "tarjeta",
     "nombre": "Tarjeta",
-    "compra": 1595,
-    "venta": 2138.5,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z",
-    "variacion": 0.3
+    "compra": 1590,
+    "venta": 2132,
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "bna",
     "nombre": "BNA",
-    "compra": 1595,
-    "venta": 1645,
-    "variacion": 0.3,
-    "fechaActualizacion": "2026-12-02T15:00:00.000Z"
+    "compra": 1590,
+    "venta": 1640,
+    "variacion": 0,
+    "fechaActualizacion": "2026-12-02T16:00:00.000Z"
   }
 ]
