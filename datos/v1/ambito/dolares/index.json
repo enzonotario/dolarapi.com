@@ -5,8 +5,8 @@
     "nombre": "Oficial",
     "compra": 1589.09,
     "venta": 1641.58,
-    "fechaActualizacion": "2026-12-01T15:44:00.000Z",
-    "variacion": 0.55
+    "fechaActualizacion": "2026-12-02T09:59:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -14,8 +14,8 @@
     "nombre": "Blue",
     "compra": 1645,
     "venta": 1665,
-    "fechaActualizacion": "2026-12-01T18:55:00.000Z",
-    "variacion": -1.77
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -23,7 +23,7 @@
     "nombre": "Bolsa",
     "compra": 1657.79,
     "venta": 1657.79,
-    "fechaActualizacion": "2026-12-01T19:55:00.000Z",
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z",
     "variacion": 0.1
   },
   {
@@ -32,8 +32,8 @@
     "nombre": "Contado con liquidación",
     "compra": 1751.89,
     "venta": 1751.89,
-    "fechaActualizacion": "2026-12-01T19:55:00.000Z",
-    "variacion": -0.2
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -41,17 +41,17 @@
     "nombre": "Mayorista",
     "compra": 1608,
     "venta": 1617,
-    "fechaActualizacion": "2026-12-01T15:27:00.000Z",
-    "variacion": 0.43
+    "fechaActualizacion": "2026-12-02T09:59:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1736.59,
-    "venta": 1736.59,
-    "fechaActualizacion": "2026-12-02T09:00:00.000Z",
-    "variacion": -0.02
+    "compra": 1737.94,
+    "venta": 1737.94,
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z",
+    "variacion": -0.06
   },
   {
     "moneda": "USD",
@@ -59,8 +59,8 @@
     "nombre": "Tarjeta",
     "compra": 1590,
     "venta": 2132,
-    "fechaActualizacion": "2026-12-01T18:55:00.000Z",
-    "variacion": 0.61
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -68,7 +68,7 @@
     "nombre": "BNA",
     "compra": 1590,
     "venta": 1640,
-    "variacion": 0.61,
-    "fechaActualizacion": "2026-12-01T18:55:00.000Z"
+    "variacion": 0,
+    "fechaActualizacion": "2026-12-02T10:00:00.000Z"
   }
 ]
