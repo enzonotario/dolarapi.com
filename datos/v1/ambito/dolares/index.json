@@ -3,9 +3,9 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1590.03,
-    "venta": 1641.15,
-    "fechaActualizacion": "2026-12-03T15:38:00.000Z",
+    "compra": 1589.93,
+    "venta": 1641.17,
+    "fechaActualizacion": "2026-12-03T16:01:00.000Z",
     "variacion": -0.14
   },
   {
@@ -14,26 +14,26 @@
     "nombre": "Blue",
     "compra": 1645,
     "venta": 1665,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z",
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z",
     "variacion": -0.3
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1656.21,
-    "venta": 1656.21,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z",
-    "variacion": -0.23
+    "compra": 1656.31,
+    "venta": 1656.31,
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z",
+    "variacion": -0.2
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1751.99,
-    "venta": 1751.99,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z",
-    "variacion": -0.4
+    "compra": 1810.73,
+    "venta": 1810.73,
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z",
+    "variacion": 2.9
   },
   {
     "moneda": "USD",
@@ -48,10 +48,10 @@
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1747.31,
-    "venta": 1747.31,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z",
-    "variacion": -0.02
+    "compra": 1749.49,
+    "venta": 1749.49,
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z",
+    "variacion": 0.04
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1595,
     "venta": 2138.5,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z",
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z",
     "variacion": 0.3
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1595,
     "venta": 1645,
     "variacion": 0.3,
-    "fechaActualizacion": "2026-12-03T16:00:00.000Z"
+    "fechaActualizacion": "2026-12-03T17:00:00.000Z"
   }
 ]
