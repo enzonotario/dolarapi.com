@@ -5,47 +5,47 @@
     "nombre": "Oficial",
     "compra": 1590,
     "venta": 1640,
-    "fechaActualizacion": "2026-12-03T10:00:00.000Z"
+    "fechaActualizacion": "2026-12-03T11:00:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "blue",
     "nombre": "Blue",
-    "compra": 1650,
-    "venta": 1670,
-    "fechaActualizacion": "2026-12-03T12:57:00.000Z"
+    "compra": 1655,
+    "venta": 1675,
+    "fechaActualizacion": "2026-12-03T13:59:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1651.7,
-    "venta": 1659.5,
-    "fechaActualizacion": "2026-12-03T12:57:00.000Z"
+    "compra": 1656.4,
+    "venta": 1656.4,
+    "fechaActualizacion": "2026-12-03T13:59:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1747.4,
-    "venta": 1750.7,
-    "fechaActualizacion": "2026-12-03T12:57:00.000Z"
+    "compra": 1746.4,
+    "venta": 1746.4,
+    "fechaActualizacion": "2026-12-03T13:59:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "mayorista",
     "nombre": "Mayorista",
-    "compra": 1606,
-    "venta": 1615,
-    "fechaActualizacion": "2026-12-03T09:47:00.000Z"
+    "compra": 1610,
+    "venta": 1619,
+    "fechaActualizacion": "2026-12-03T10:53:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1741.28,
-    "venta": 1753.16,
-    "fechaActualizacion": "2026-12-03T12:57:00.000Z"
+    "compra": 1741.86,
+    "venta": 1745.91,
+    "fechaActualizacion": "2026-12-03T13:59:00.000Z"
   },
   {
     "moneda": "USD",
@@ -53,6 +53,6 @@
     "nombre": "Tarjeta",
     "compra": 2067,
     "venta": 2132,
-    "fechaActualizacion": "2026-12-03T10:00:00.000Z"
+    "fechaActualizacion": "2026-12-03T11:00:00.000Z"
   }
 ]
