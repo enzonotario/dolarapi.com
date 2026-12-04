@@ -3,10 +3,10 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1589.93,
-    "venta": 1641.17,
-    "fechaActualizacion": "2026-12-04T10:00:00.000Z",
-    "variacion": 0
+    "compra": 1590.1,
+    "venta": 1643.96,
+    "fechaActualizacion": "2026-12-04T12:08:00.000Z",
+    "variacion": 0.17
   },
   {
     "moneda": "USD",
@@ -14,26 +14,26 @@
     "nombre": "Blue",
     "compra": 1645,
     "venta": 1665,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z",
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z",
     "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1657.62,
-    "venta": 1657.62,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z",
-    "variacion": 0.03
+    "compra": 1658.04,
+    "venta": 1658.04,
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z",
+    "variacion": 0.1
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1761.61,
-    "venta": 1761.61,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z",
-    "variacion": 1.1
+    "compra": 1755.69,
+    "venta": 1755.69,
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z",
+    "variacion": 0.81
   },
   {
     "moneda": "USD",
@@ -48,10 +48,10 @@
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1743.16,
-    "venta": 1743.16,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z",
-    "variacion": 0
+    "compra": 1746.01,
+    "venta": 1746.01,
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z",
+    "variacion": 0.01
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1595,
     "venta": 2138.5,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z",
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z",
     "variacion": 0
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1595,
     "venta": 1645,
     "variacion": 0,
-    "fechaActualizacion": "2026-12-04T12:00:00.000Z"
+    "fechaActualizacion": "2026-12-04T13:00:00.000Z"
   }
 ]
