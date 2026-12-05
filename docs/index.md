@@ -52,26 +52,35 @@ head:
   - ['meta', { property: 'twitter:creator', content: '@enzonotario_' }]
   - ['meta', { property: 'twitter:image', content: 'https://dolarapi.com/docs/assets/og.png' }]
   - ['meta', { property: 'twitter:url', content: 'https://dolarapi.com' }]
+  - [
+      'script',
+      { type: 'application/ld+json' },
+      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DolarApi.com","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública y gratuita de cotizaciones de dólar y monedas en América Latina. JSON estático por región, sin autenticación.","url":"https://dolarapi.com","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/esjs-dolar-api","https://twitter.com/dolarapi","https://twitter.com/enzonotario_"]}',
+    ]
 ---
 
 <script setup>
-import Home from '@theme/components/Home.vue';
+import Home from '@theme/components/Home.vue'
 </script>
 
 <Home />
 
-<llm-only>
-
 ## Guía para agentes
 
-DolarApi expone cotizaciones por región. Preferí siempre el OpenAPI de la región.
+DolarApi expone cotizaciones por región en JSON estático. Preferí siempre el OpenAPI de la región como fuente de verdad de paths y schemas.
+
+### Hosts y OpenAPI
 
 - Argentina: `https://dolarapi.com/v1/*` — OpenAPI: `https://dolarapi.com/openapi.json`
 - Resto: `https://{region}.dolarapi.com/v1/*` (`ve`, `bo`, `cl`, `uy`, `mx`, `br`, `co`) — OpenAPI: `https://{region}.dolarapi.com/openapi.json`
 - Índice LLM: `https://dolarapi.com/llms.txt` (también en `/docs/llms.txt`)
 - Specs en docs: `/docs/openapi.json`, `/docs/venezuela/openapi.json`, etc.
+- Sitemap: `https://dolarapi.com/sitemap.xml`
 
-La fuente de verdad de paths y schemas es OpenAPI; las páginas Markdown son ayuda humana + resumen LLM.
+### Negociación de contenido
 
-</llm-only>
+- `Accept: text/html` → documentación HTML
+- `Accept: text/markdown` → la misma URL en Markdown (`Content-Type: text/markdown`, `Vary: Accept`)
+- Paths de API inexistentes responden `application/problem+json` con `code`, `detail` y `hint`
 
+Las páginas Markdown son ayuda humana + resumen para LLM; el contrato de la API es OpenAPI.

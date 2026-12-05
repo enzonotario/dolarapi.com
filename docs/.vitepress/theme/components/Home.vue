@@ -2,6 +2,7 @@
 import { useRouter } from 'vitepress'
 import { useRegion } from '../composables/useRegion.js'
 import Ads from './Ads.vue'
+import HomeOverview from './HomeOverview.vue'
 import LatamMap from './LatamMap.vue'
 import SponsorsAvatars from './sponsors/SponsorsAvatars.vue'
 
@@ -44,6 +45,7 @@ function handleRegionSelect(selectedRegion) {
 
         <main class="main">
           <LatamMap :regions="region.regions" @select="handleRegionSelect" />
+          <HomeOverview />
         </main>
 
         <section class="footer-section">
