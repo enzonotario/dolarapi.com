@@ -18,7 +18,7 @@ Esta página indica cómo se pueden usar los datos que sirve la API de DolarApi.
 
 ## El programa y los datos
 
-El código está bajo la [licencia MIT](https://github.com/enzonotario/esjs-dolar-api/blob/main/LICENSE). Esa licencia cubre el programa. No cubre las series.
+El código está bajo la [licencia MIT](https://github.com/enzonotario/dolarapi.com/blob/main/LICENSE). Esa licencia cubre el programa. No cubre las series.
 
 ## Uso permitido
 

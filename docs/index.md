@@ -56,7 +56,7 @@ head:
   - [
       'script',
       { type: 'application/ld+json' },
-      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DolarApi.com","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública y gratuita de cotizaciones de dólar y monedas en América Latina. JSON estático por región, sin autenticación.","url":"https://dolarapi.com","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/esjs-dolar-api","https://twitter.com/dolarapi","https://twitter.com/enzonotario_"]}',
+      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DolarApi.com","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública y gratuita de cotizaciones de dólar y monedas en América Latina. JSON estático por región, sin autenticación.","url":"https://dolarapi.com","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/dolarapi.com","https://twitter.com/dolarapi","https://twitter.com/enzonotario_"]}',
     ]
 ---
 

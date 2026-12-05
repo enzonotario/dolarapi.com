@@ -22,7 +22,7 @@ export default function () {
         <svg class="i-mdi-github w-5 h-5" />
         <span class="OASidebarItem-text">GitHub</span>
       </span>`,
-      link: 'https://github.com/enzonotario/esjs-dolar-api',
+      link: 'https://github.com/enzonotario/dolarapi.com',
     },
     {
       text: 'Cotización actual',

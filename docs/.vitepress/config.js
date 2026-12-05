@@ -82,11 +82,11 @@ export default defineConfig({
       '/colombia/': generateSidebar('co'),
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/enzonotario/esjs-dolar-api' },
+      { icon: 'github', link: 'https://github.com/enzonotario/dolarapi.com' },
     ],
     footer: {
       message:
-        'Liberado bajo la <a href="https://github.com/enzonotario/esjs-dolar-api/blob/main/LICENSE">Licencia MIT</a>.',
+        'Liberado bajo la <a href="https://github.com/enzonotario/dolarapi.com/blob/main/LICENSE">Licencia MIT</a>.',
       copyright: '<a href="/docs/about">About</a> · <a href="/docs/contact">Contact</a> · <a href="/docs/legal">Aviso Legal</a> · <a href="/docs/uso">Uso de los datos</a> · <a href="/docs/privacidad">Privacidad</a> · <a href="/docs/deprecation">Deprecation</a>',
     },
     search: {

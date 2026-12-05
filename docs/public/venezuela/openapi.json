@@ -3,7 +3,7 @@
   "info": {
     "title": "DolarApi.com",
     "version": "1.1.0",
-    "description": "<div class=\"flex flex-col\">\n\n  API desarrollada en <a href=\"https://es.js.org?ref=dolarapi.com\" target=\"_blank\">EsJS</a> que brinda información actualizada sobre las cotizaciones del Dólar en Venezuela.\n\n  ¿Encontraste útil esta API? <strong>¡Dejá tu ⭐ en <a href=\"https://github.com/enzonotario/esjs-dolar-api\" alt=\"GitHub\" target=\"_blank\">GitHub</a>!</strong>\n\n## Demo\n[App.DolarApi.com](https://app.dolarapi.com)\n\n## Versionado y errores\nLa API pública usa versionado en la URL (`/v1/...`). Los errores siguen RFC 9457 (`application/problem+json`) con `code`, `title`, `detail` y `hint`. Política de deprecación: https://dolarapi.com/docs/deprecation.html",
+    "description": "<div class=\"flex flex-col\">\n\n  API desarrollada en <a href=\"https://es.js.org?ref=dolarapi.com\" target=\"_blank\">EsJS</a> que brinda información actualizada sobre las cotizaciones del Dólar en Venezuela.\n\n  ¿Encontraste útil esta API? <strong>¡Dejá tu ⭐ en <a href=\"https://github.com/enzonotario/dolarapi.com\" alt=\"GitHub\" target=\"_blank\">GitHub</a>!</strong>\n\n## Demo\n[App.DolarApi.com](https://app.dolarapi.com)\n\n## Versionado y errores\nLa API pública usa versionado en la URL (`/v1/...`). Los errores siguen RFC 9457 (`application/problem+json`) con `code`, `title`, `detail` y `hint`. Política de deprecación: https://dolarapi.com/docs/deprecation.html",
     "contact": {
       "name": "DolarApi",
       "url": "https://dolarapi.com/docs/contact.html",

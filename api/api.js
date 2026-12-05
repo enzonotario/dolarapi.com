@@ -12,7 +12,7 @@ app.use('*', timing())
 app.use('/cron/*', qstash())
 
 async function dispararCron(token, region) {
-  const acciones = await (await fetch('https://api.github.com/repos/enzonotario/esjs-dolar-api/actions/workflows', {
+  const acciones = await (await fetch('https://api.github.com/repos/enzonotario/dolarapi.com/actions/workflows', {
     method: 'GET',
     headers: {
       'Accept': 'application/vnd.github+json',
@@ -33,7 +33,7 @@ async function dispararCron(token, region) {
     }
   }
 
-  await fetch(`https://api.github.com/repos/enzonotario/esjs-dolar-api/actions/workflows/${cron.id}/dispatches`, {
+  await fetch(`https://api.github.com/repos/enzonotario/dolarapi.com/actions/workflows/${cron.id}/dispatches`, {
     method: 'POST',
     headers: {
       'Accept': 'application/vnd.github+json',

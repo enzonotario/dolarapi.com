@@ -28,7 +28,7 @@ Incluí la región (`ar`, `ve`, `cl`, …), el path (`/v1/...`) y un ejemplo de 
 
 ## GitHub
 
-El código y los issues viven en [github.com/enzonotario/esjs-dolar-api](https://github.com/enzonotario/esjs-dolar-api).
+El código y los issues viven en [github.com/enzonotario/dolarapi.com](https://github.com/enzonotario/dolarapi.com).
 
 Abrí un issue para bugs reproducibles, pedidos de endpoints o para listar una app que consume la API en el README.
 

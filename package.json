@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/enzonotario/esjs-dolar-api.git"
+    "url": "git+https://github.com/enzonotario/dolarapi.com.git"
   },
   "scripts": {
     "dev": "vite",

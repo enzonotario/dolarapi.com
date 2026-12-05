@@ -47,7 +47,7 @@ La documentación de la API está disponible en [DolarApi.com](https://dolarapi.
 - [SistroFix](https://sistrofix.com): Plataforma de gestión para servicios técnicos, tanto para Windows como Android y iOS, líder en Argentina, gestiona inventarios y procesos de venta, circuito de reparaciones para servicios técnicos de todos los tamaños, multi sucursal y con soporte de venta en múltiples monedas.
 
 > [!NOTE]
-> Para agregar tu aplicación puedes [Editar esta lista](https://github.com/enzonotario/esjs-dolar-api/edit/main/README.md) y hacer un Pull Request, o abrir un [Issue](https://github.com/enzonotario/esjs-dolar-api/issues/new?assignees=&labels=documentation&projects=&template=nueva-aplicaci%C3%B3n.md&title=Listar+Aplicaci%C3%B3n).
+> Para agregar tu aplicación puedes [Editar esta lista](https://github.com/enzonotario/dolarapi.com/edit/main/README.md) y hacer un Pull Request, o abrir un [Issue](https://github.com/enzonotario/dolarapi.com/issues/new?assignees=&labels=documentation&projects=&template=nueva-aplicaci%C3%B3n.md&title=Listar+Aplicaci%C3%B3n).
 
 ---
 

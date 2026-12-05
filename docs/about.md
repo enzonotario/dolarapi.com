@@ -34,7 +34,7 @@ No es un backend dinámico por request: los datos se generan con scrapers/cron y
 
 - Contacto: [Contact](/contact) · [hi@enzonotario.me](mailto:hi@enzonotario.me)
 - Privacidad: [Privacy](/privacidad)
-- Código: [GitHub](https://github.com/enzonotario/esjs-dolar-api)
+- Código: [GitHub](https://github.com/enzonotario/dolarapi.com)
 - Demo: [app.dolarapi.com](https://app.dolarapi.com)
 
 DolarApi es un proyecto mantenido por [Enzo Notario](https://enzonotario.me). Las series pueden provenir de fuentes de terceros; citá también la fuente original cuando corresponda.

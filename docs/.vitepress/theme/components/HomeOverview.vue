@@ -38,7 +38,7 @@
       (JSON con código, detalle e indicaciones). La documentación humana vive en
       <a href="https://dolarapi.com/docs/">/docs/</a>, con índice por región y ejemplos de uso.
       El proyecto es open source bajo licencia MIT en
-      <a href="https://github.com/enzonotario/esjs-dolar-api">GitHub</a>.
+      <a href="https://github.com/enzonotario/dolarapi.com">GitHub</a>.
     </p>
 
     <h3>Buenas prácticas de consumo</h3>
