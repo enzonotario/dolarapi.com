@@ -1,10 +1,10 @@
 {
   "name": "dolarapi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CLI oficial para consultar cotizaciones de DolarApi.com (JSON estático LatAm)",
   "type": "module",
   "bin": {
-    "dolarapi": "./bin/dolarapi.js"
+    "dolarapi": "bin/dolarapi.js"
   },
   "files": [
     "bin",
