@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildHtmlError, buildMarkdownError } from '../lib/agentic/errors.js'
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 const staticDir = join(raiz, 'dist/static')
@@ -86,6 +87,15 @@ function copyArgentinaRootMeta() {
       '',
     ].join('\n'),
   )
+
+  // Agent-friendly 404 bodies at the static root (CF Pages / Vercel custom 404).
+  writeFileSync(join(staticDir, '404.html'), buildHtmlError('/'))
+  writeFileSync(join(staticDir, '404.md'), buildMarkdownError('/'))
+
+  // Cloudflare Pages Functions routing (middleware runs on included paths).
+  const routesSrc = join(raiz, 'public-routes.json')
+  if (existsSync(routesSrc))
+    cpSync(routesSrc, join(staticDir, '_routes.json'))
 }
 
 function regionSitemap({ host, docs }) {

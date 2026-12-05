@@ -48,6 +48,7 @@
     "@resvg/resvg-js": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
+    "@vercel/functions": "catalog:",
     "@vueuse/core": "catalog:",
     "axios": "catalog:",
     "cheerio": "catalog:",
