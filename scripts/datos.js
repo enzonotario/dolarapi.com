@@ -88,14 +88,9 @@ function copyArgentinaRootMeta() {
     ].join('\n'),
   )
 
-  // Agent-friendly 404 bodies at the static root (CF Pages / Vercel custom 404).
+  // Static 404 bodies (no Pages Functions / Workers — CF Free).
   writeFileSync(join(staticDir, '404.html'), buildHtmlError('/'))
   writeFileSync(join(staticDir, '404.md'), buildMarkdownError('/'))
-
-  // Cloudflare Pages Functions routing (middleware runs on included paths).
-  const routesSrc = join(raiz, 'public-routes.json')
-  if (existsSync(routesSrc))
-    cpSync(routesSrc, join(staticDir, '_routes.json'))
 }
 
 function regionSitemap({ host, docs }) {

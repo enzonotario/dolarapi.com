@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { buildHtmlError, buildMarkdownError } from '../../lib/agentic/errors.js'
 
 describe('static agentic 404 artifact writers', () => {
-  it('genera 404.html y 404.md con links de recuperación (sin depender de dist/)', () => {
+  it('genera 404.html y 404.md con links de recuperación (sin Workers)', () => {
     const dir = join(tmpdir(), `dolarapi-agentic-${Date.now()}`)
     mkdirSync(dir, { recursive: true })
 
@@ -20,11 +20,6 @@ describe('static agentic 404 artifact writers', () => {
     const html = readFileSync(join(dir, '404.html'), 'utf8')
     expect(html).toContain('<h1>404')
     expect(html).toContain('llms.txt')
-  })
-
-  it('public-routes.json incluye catch-all para Pages Functions', () => {
-    const routes = JSON.parse(readFileSync(join(process.cwd(), 'public-routes.json'), 'utf8'))
-    expect(routes.include).toContain('/*')
   })
 
   it('homepage source incluye JSON-LD SoftwareApplication', () => {
