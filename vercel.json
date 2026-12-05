@@ -271,6 +271,30 @@
       "destination": "/docs/favicon.ico"
     },
     {
+      "source": "/about",
+      "destination": "/docs/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/docs/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/docs/contact.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/docs/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/docs/privacidad.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/docs/privacidad.html"
+    },
+    {
       "source": "/cron/(.*)",
       "destination": "/api/index.js"
     },
@@ -292,6 +316,43 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, s-maxage=3600"
+        },
+        {
+          "key": "RateLimit-Limit",
+          "value": "100000"
+        },
+        {
+          "key": "RateLimit-Remaining",
+          "value": "99999"
+        },
+        {
+          "key": "RateLimit-Reset",
+          "value": "60"
+        },
+        {
+          "key": "RateLimit-Policy",
+          "value": "100000;w=86400"
+        }
+      ]
+    },
+    {
+      "source": "/:region(ar|cl|ve|uy|mx|bo|br|co)/v1/:path*",
+      "headers": [
+        {
+          "key": "RateLimit-Limit",
+          "value": "100000"
+        },
+        {
+          "key": "RateLimit-Remaining",
+          "value": "99999"
+        },
+        {
+          "key": "RateLimit-Reset",
+          "value": "60"
+        },
+        {
+          "key": "RateLimit-Policy",
+          "value": "100000;w=86400"
         }
       ]
     }

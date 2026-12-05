@@ -1,0 +1,31 @@
+{
+  "name": "dolarapi",
+  "version": "1.0.0",
+  "description": "CLI oficial para consultar cotizaciones de DolarApi.com (JSON estático LatAm)",
+  "type": "module",
+  "bin": "./bin/dolarapi.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "dolar",
+    "api",
+    "argentina",
+    "cli",
+    "latam",
+    "exchange-rates"
+  ],
+  "author": "Enzo Notario <hi@enzonotario.me>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzonotario/dolarapi.com.git",
+    "directory": "packages/dolarapi-cli"
+  },
+  "homepage": "https://dolarapi.com",
+  "engines": {
+    "node": ">=18"
+  }
+}

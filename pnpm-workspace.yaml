@@ -1,5 +1,6 @@
 packages:
   - .
+  - packages/*
 catalog:
   '@antfu/eslint-config': ^6.7.3
   '@egoist/tailwindcss-icons': ^1.9.2

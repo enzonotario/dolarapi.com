@@ -3,7 +3,17 @@
   "info": {
     "title": "DolarApi.com",
     "version": "1.1.0",
-    "description": "<div class=\"flex flex-col\">\n\n  API desarrollada en <a href=\"https://es.js.org?ref=dolarapi.com\" target=\"_blank\">EsJS</a> que brinda información actualizada sobre las cotizaciones del Dólar en Venezuela.\n\n  ¿Encontraste útil esta API? <strong>¡Dejá tu ⭐ en <a href=\"https://github.com/enzonotario/esjs-dolar-api\" alt=\"GitHub\" target=\"_blank\">GitHub</a>!</strong>\n\n## Demo\n[App.DolarApi.com](https://app.dolarapi.com)"
+    "description": "<div class=\"flex flex-col\">\n\n  API desarrollada en <a href=\"https://es.js.org?ref=dolarapi.com\" target=\"_blank\">EsJS</a> que brinda información actualizada sobre las cotizaciones del Dólar en Venezuela.\n\n  ¿Encontraste útil esta API? <strong>¡Dejá tu ⭐ en <a href=\"https://github.com/enzonotario/esjs-dolar-api\" alt=\"GitHub\" target=\"_blank\">GitHub</a>!</strong>\n\n## Demo\n[App.DolarApi.com](https://app.dolarapi.com)\n\n## Versionado y errores\nLa API pública usa versionado en la URL (`/v1/...`). Los errores siguen RFC 9457 (`application/problem+json`) con `code`, `title`, `detail` y `hint`. Política de deprecación: https://dolarapi.com/docs/deprecation.html",
+    "contact": {
+      "name": "DolarApi",
+      "url": "https://dolarapi.com/docs/contact.html",
+      "email": "hi@enzonotario.me"
+    },
+    "license": {
+      "name": "MIT (código); ver uso de datos",
+      "url": "https://dolarapi.com/docs/uso.html"
+    },
+    "termsOfService": "https://dolarapi.com/docs/uso.html"
   },
   "servers": [
     {
@@ -31,8 +41,90 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Cotizacion"
+                    "type": "object",
+                    "x-stoplight": {
+                      "id": "ce96aa7960850"
+                    },
+                    "x-examples": {
+                      "Example 1": {
+                        "fechaActualizacion": "2021-01-01T00:00:00.000Z",
+                        "compra": 123.99,
+                        "venta": 132.99
+                      }
+                    },
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Nombre legible de la cotización."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                        "nullable": true
+                      },
+                      "venta": {
+                        "type": "number",
+                        "description": "Precio de venta.",
+                        "nullable": true
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fechaActualizacion": {
+                        "type": "string",
+                        "description": "Momento de la última actualización conocida (ISO-8601).",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "promedio",
+                      "fuente",
+                      "nombre",
+                      "fechaActualizacion"
+                    ],
+                    "title": "Cotizacion"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -58,11 +150,93 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Cotizacion"
+                  "type": "object",
+                  "x-stoplight": {
+                    "id": "ce96aa7960850"
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
+                      "compra": 123.99,
+                      "venta": 132.99
+                    }
+                  },
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "Cotizacion"
                 }
               }
             },
             "headers": {}
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         },
         "operationId": "get-dolar-oficial",
@@ -84,7 +258,89 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Cotizacion"
+                  "type": "object",
+                  "x-stoplight": {
+                    "id": "ce96aa7960850"
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
+                      "compra": 123.99,
+                      "venta": 132.99
+                    }
+                  },
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "Cotizacion"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -112,8 +368,84 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionMoneda"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Nombre legible de la cotización."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                        "nullable": true
+                      },
+                      "venta": {
+                        "type": "number",
+                        "description": "Precio de venta.",
+                        "nullable": true
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fechaActualizacion": {
+                        "type": "string",
+                        "description": "Momento de la última actualización conocida (ISO-8601).",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "promedio",
+                      "fuente",
+                      "nombre",
+                      "fechaActualizacion"
+                    ],
+                    "title": "CotizacionMoneda"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -140,8 +472,84 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionMoneda"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Nombre legible de la cotización."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                        "nullable": true
+                      },
+                      "venta": {
+                        "type": "number",
+                        "description": "Precio de venta.",
+                        "nullable": true
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fechaActualizacion": {
+                        "type": "string",
+                        "description": "Momento de la última actualización conocida (ISO-8601).",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "promedio",
+                      "fuente",
+                      "nombre",
+                      "fechaActualizacion"
+                    ],
+                    "title": "CotizacionMoneda"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -167,7 +575,83 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionMoneda"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "CotizacionMoneda"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -192,7 +676,83 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionMoneda"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "CotizacionMoneda"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -216,13 +776,69 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Estado"
+                  "x-stoplight": {
+                    "id": "ogwpb2wxiqwqh"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "estado": {
+                      "type": "string",
+                      "description": "Estado operativo del servicio."
+                    },
+                    "aleatorio": {
+                      "type": "integer",
+                      "description": "Valor de verificación de disponibilidad."
+                    }
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "estado": "Disponible",
+                      "aleatorio": 1234
+                    }
+                  },
+                  "title": "Estado"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           }
         },
-        "operationId": "get-estado"
+        "operationId": "get-estado",
+        "description": "Estado de la API"
       }
     },
     "/v1/historicos/dolares": {
@@ -240,8 +856,79 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistorico"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistorico"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -269,8 +956,79 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistorico"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistorico"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -297,8 +1055,79 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistorico"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistorico"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -324,7 +1153,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -338,8 +1169,79 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistorico"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistorico"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -366,7 +1268,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -378,7 +1282,78 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionHistorico"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "enum": [
+                        "oficial",
+                        "paralelo"
+                      ],
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                    },
+                    "venta": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de venta."
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Fecha en formato YYYY-MM-DD"
+                    }
+                  },
+                  "required": [
+                    "fuente",
+                    "promedio",
+                    "fecha"
+                  ],
+                  "title": "CotizacionHistorico"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -404,7 +1379,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -416,7 +1393,78 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionHistorico"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "enum": [
+                        "oficial",
+                        "paralelo"
+                      ],
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                    },
+                    "venta": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de venta."
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Fecha en formato YYYY-MM-DD"
+                    }
+                  },
+                  "required": [
+                    "fuente",
+                    "promedio",
+                    "fecha"
+                  ],
+                  "title": "CotizacionHistorico"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -443,8 +1491,87 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "enum": [
+                          "EUR"
+                        ],
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "moneda",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistoricoEur"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -472,8 +1599,87 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "enum": [
+                          "EUR"
+                        ],
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "moneda",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistoricoEur"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -500,8 +1706,87 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "enum": [
+                          "EUR"
+                        ],
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "moneda",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistoricoEur"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -527,7 +1812,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -541,8 +1828,87 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                    "type": "object",
+                    "properties": {
+                      "fuente": {
+                        "type": "string",
+                        "enum": [
+                          "oficial",
+                          "paralelo"
+                        ],
+                        "description": "Fuente de la cotización cuando aplica."
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "enum": [
+                          "EUR"
+                        ],
+                        "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                      },
+                      "compra": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                      },
+                      "venta": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Precio de venta."
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                        "nullable": true
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha en formato YYYY-MM-DD"
+                      }
+                    },
+                    "required": [
+                      "fuente",
+                      "moneda",
+                      "promedio",
+                      "fecha"
+                    ],
+                    "title": "CotizacionHistoricoEur"
                   }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -569,7 +1935,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -581,7 +1949,86 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "enum": [
+                        "oficial",
+                        "paralelo"
+                      ],
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "enum": [
+                        "EUR"
+                      ],
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                    },
+                    "venta": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de venta."
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Fecha en formato YYYY-MM-DD"
+                    }
+                  },
+                  "required": [
+                    "fuente",
+                    "moneda",
+                    "promedio",
+                    "fecha"
+                  ],
+                  "title": "CotizacionHistoricoEur"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -607,7 +2054,9 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "Fecha en formato YYYY/MM/DD o YYYY-MM-DD según el path documentado.",
+              "pattern": "^\\d{4}[-/]\\d{2}[-/]\\d{2}$"
             },
             "example": "2026/01/02",
             "description": "Fecha de consulta"
@@ -619,7 +2068,86 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CotizacionHistoricoEur"
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "enum": [
+                        "oficial",
+                        "paralelo"
+                      ],
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "enum": [
+                        "EUR"
+                      ],
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica)."
+                    },
+                    "venta": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Precio de venta."
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Fecha en formato YYYY-MM-DD"
+                    }
+                  },
+                  "required": [
+                    "fuente",
+                    "moneda",
+                    "promedio",
+                    "fecha"
+                  ],
+                  "title": "CotizacionHistoricoEur"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -643,18 +2171,23 @@
             "enum": [
               "oficial",
               "paralelo"
-            ]
+            ],
+            "description": "Fuente de la cotización cuando aplica."
           },
           "compra": {
             "type": "number",
-            "nullable": true
+            "nullable": true,
+            "description": "Precio de compra (puede ser null si la fuente no lo publica)."
           },
           "venta": {
             "type": "number",
-            "nullable": true
+            "nullable": true,
+            "description": "Precio de venta."
           },
           "promedio": {
-            "type": "number"
+            "type": "number",
+            "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+            "nullable": true
           },
           "fecha": {
             "type": "string",
@@ -677,24 +2210,30 @@
             "enum": [
               "oficial",
               "paralelo"
-            ]
+            ],
+            "description": "Fuente de la cotización cuando aplica."
           },
           "moneda": {
             "type": "string",
             "enum": [
               "EUR"
-            ]
+            ],
+            "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
           },
           "compra": {
             "type": "number",
-            "nullable": true
+            "nullable": true,
+            "description": "Precio de compra (puede ser null si la fuente no lo publica)."
           },
           "venta": {
             "type": "number",
-            "nullable": true
+            "nullable": true,
+            "description": "Precio de venta."
           },
           "promedio": {
-            "type": "number"
+            "type": "number",
+            "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+            "nullable": true
           },
           "fecha": {
             "type": "string",
@@ -724,22 +2263,32 @@
         },
         "properties": {
           "fuente": {
-            "type": "string"
+            "type": "string",
+            "description": "Fuente de la cotización cuando aplica."
           },
           "nombre": {
-            "type": "string"
+            "type": "string",
+            "description": "Nombre legible de la cotización."
           },
           "compra": {
-            "type": "number"
+            "type": "number",
+            "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+            "nullable": true
           },
           "venta": {
-            "type": "number"
+            "type": "number",
+            "description": "Precio de venta.",
+            "nullable": true
           },
           "promedio": {
-            "type": "number"
+            "type": "number",
+            "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+            "nullable": true
           },
           "fechaActualizacion": {
-            "type": "string"
+            "type": "string",
+            "description": "Momento de la última actualización conocida (ISO-8601).",
+            "format": "date-time"
           }
         },
         "required": [
@@ -754,25 +2303,36 @@
         "type": "object",
         "properties": {
           "fuente": {
-            "type": "string"
+            "type": "string",
+            "description": "Fuente de la cotización cuando aplica."
           },
           "nombre": {
-            "type": "string"
+            "type": "string",
+            "description": "Nombre legible de la cotización."
           },
           "moneda": {
-            "type": "string"
+            "type": "string",
+            "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
           },
           "compra": {
-            "type": "number"
+            "type": "number",
+            "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+            "nullable": true
           },
           "venta": {
-            "type": "number"
+            "type": "number",
+            "description": "Precio de venta.",
+            "nullable": true
           },
           "promedio": {
-            "type": "number"
+            "type": "number",
+            "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+            "nullable": true
           },
           "fechaActualizacion": {
-            "type": "string"
+            "type": "string",
+            "description": "Momento de la última actualización conocida (ISO-8601).",
+            "format": "date-time"
           }
         },
         "required": [
@@ -790,16 +2350,72 @@
         "type": "object",
         "properties": {
           "estado": {
-            "type": "string"
+            "type": "string",
+            "description": "Estado operativo del servicio."
           },
           "aleatorio": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Valor de verificación de disponibilidad."
           }
         },
         "x-examples": {
           "Example 1": {
             "estado": "Disponible",
             "aleatorio": 1234
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "title": "ProblemDetails",
+        "description": "RFC 9457 problem details for API errors.",
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "status",
+          "detail",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "URI that identifies the problem type.",
+            "example": "https://dolarapi.com/docs/uso.html#error-not_found"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short, human-readable summary of the problem type.",
+            "example": "Not Found"
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code for this occurrence.",
+            "example": 404
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable explanation specific to this occurrence."
+          },
+          "instance": {
+            "type": "string",
+            "description": "URI reference that identifies the specific occurrence.",
+            "example": "/v1/dolares/desconocido"
+          },
+          "code": {
+            "type": "string",
+            "description": "Machine-readable error code.",
+            "example": "not_found",
+            "enum": [
+              "not_found",
+              "bad_request",
+              "method_not_allowed",
+              "internal_error"
+            ]
+          },
+          "hint": {
+            "type": "string",
+            "description": "Actionable next step for agents or clients."
           }
         }
       }

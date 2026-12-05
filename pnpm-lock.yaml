@@ -259,6 +259,8 @@ importers:
         specifier: 'catalog:'
         version: 0.1.5
 
+  packages/dolarapi-cli: {}
+
 packages:
 
   '@11ty/gray-matter@2.1.0':

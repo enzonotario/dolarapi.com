@@ -1,6 +1,7 @@
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { LLM_AGENTS_DETAILS } from '../docs/.vitepress/llmGuide.js'
 import { buildHtmlError, buildMarkdownError } from '../lib/agentic/errors.js'
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -77,6 +78,17 @@ function copyArgentinaRootMeta() {
     cpSync(src, join(staticDir, file))
   }
 
+  // Ensure agent "when to use" guidance survives OpenAPI llms generators.
+  for (const llmsPath of [join(staticDir, 'llms.txt'), join(docsDir, 'llms.txt')]) {
+    if (!existsSync(llmsPath))
+      continue
+    const current = readFileSync(llmsPath, 'utf8')
+    if (current.includes('## When to use this'))
+      continue
+    const injected = `${current.trim()}\n\n${LLM_AGENTS_DETAILS.trim()}\n`
+    writeFileSync(llmsPath, injected)
+  }
+
   writeFileSync(
     join(staticDir, 'robots.txt'),
     [
@@ -91,6 +103,63 @@ function copyArgentinaRootMeta() {
   // Static 404 bodies (no Pages Functions / Workers — CF Free).
   writeFileSync(join(staticDir, '404.html'), buildHtmlError('/'))
   writeFileSync(join(staticDir, '404.md'), buildMarkdownError('/'))
+
+  // Cloudflare Pages: trust-page aliases + rate-limit guidance headers (static).
+  writeFileSync(
+    join(staticDir, '_redirects'),
+    [
+      '/about /docs/about.html 200',
+      '/about/ /docs/about.html 200',
+      '/contact /docs/contact.html 200',
+      '/contact/ /docs/contact.html 200',
+      '/privacy /docs/privacidad.html 200',
+      '/privacy/ /docs/privacidad.html 200',
+      '',
+    ].join('\n'),
+  )
+
+  const rateLimitHeaders = [
+    '  RateLimit-Limit: 100000',
+    '  RateLimit-Remaining: 99999',
+    '  RateLimit-Reset: 60',
+    '  RateLimit-Policy: 100000;w=86400',
+  ]
+
+  writeFileSync(
+    join(staticDir, '_headers'),
+    [
+      '/*',
+      '  X-Content-Type-Options: nosniff',
+      '',
+      '/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/ar/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/cl/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/ve/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/uy/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/mx/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/bo/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/br/v1/*',
+      ...rateLimitHeaders,
+      '',
+      '/co/v1/*',
+      ...rateLimitHeaders,
+      '',
+    ].join('\n'),
+  )
 }
 
 function regionSitemap({ host, docs }) {

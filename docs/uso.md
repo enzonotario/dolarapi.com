@@ -34,9 +34,19 @@ Una publicación que use estos datos tiene que citar el servicio.
 
 Parte de las series proviene de terceros. Recomendamos citar también la fuente original. DolarApi no cambia la licencia de esa serie y no la reemplaza.
 
-## Frecuencia
+## Frecuencia y rate limits
 
-No hay un máximo numérico de consultas. Conviene conservar una copia local y no repetir la misma consulta en un bucle. Una consulta cada 3 horas y por serie es una medida adecuada.
+No hay un máximo numérico estricto de consultas en el plan público actual. Aun así, las respuestas de `/v1/*` anuncian headers `RateLimit-Limit`, `RateLimit-Remaining` y `RateLimit-Policy` como guía para que agentes y clientes se autorregulen. Si en el futuro se devolviera HTTP 429, vendría con `Retry-After`.
+
+Conviene conservar una copia local y no repetir la misma consulta en un bucle. Una consulta cada 3 horas y por serie es una medida adecuada.
+
+## Errores
+
+Los errores tipados se documentan en OpenAPI como `ProblemDetails` (RFC 9457 / `application/problem+json`) con `code`, `title`, `detail` y `hint`.
+
+## Versionado
+
+Ver la [política de deprecación](/deprecation).
 
 ## Cambios
 

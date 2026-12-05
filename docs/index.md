@@ -6,6 +6,7 @@ aside: false
 outline: false
 
 head:
+  - ['link', { rel: 'canonical', href: 'https://dolarapi.com/' }]
   - [
     'meta',
     {

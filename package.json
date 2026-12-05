@@ -19,6 +19,7 @@
     "docs:preview": "vitepress preview docs",
     "docs:i18n-extract": "npx vue-i18n-extract report --vueFiles './docs/.vitepress/**/*.?(js|vue|md)' --languageFiles './docs/.vitepress/theme/locales/*.?(json|yml|yaml)'",
     "docs:gen": "node scripts/generadores/generar.js",
+    "openapi:enrich": "node scripts/agentic/enrich-openapi.js",
     "lint": "eslint .",
     "format": "eslint . --fix",
     "data:copy": "node scripts/datos.js",
