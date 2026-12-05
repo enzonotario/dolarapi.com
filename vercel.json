@@ -1,14 +1,7 @@
 {
   "outputDirectory": "dist/static/",
   "proxy": {
-    "entrypoint": "middleware.js",
-    "matcher": [
-      "/",
-      "/docs",
-      "/docs/",
-      "/docs/index.html",
-      "/docs/:path*"
-    ]
+    "entrypoint": "middleware.js"
   },
   "functions": {
     "api/index.js": {
@@ -18,126 +11,202 @@
   "routes": [
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/ar/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "cl.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "cl.dolarapi.com"
+        }
+      ],
       "dest": "/cl/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "ve.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ve.dolarapi.com"
+        }
+      ],
       "dest": "/ve/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "uy.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "uy.dolarapi.com"
+        }
+      ],
       "dest": "/uy/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "mx.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mx.dolarapi.com"
+        }
+      ],
       "dest": "/mx/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "bo.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bo.dolarapi.com"
+        }
+      ],
       "dest": "/bo/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "br.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "br.dolarapi.com"
+        }
+      ],
       "dest": "/br/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/v1/(.*)",
-      "has": [{ "type": "host", "value": "co.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "co.dolarapi.com"
+        }
+      ],
       "dest": "/co/v1/$1",
       "headers": {
         "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Vary": "Accept"
-      }
+      },
+      "continue": true
     },
     {
       "src": "/",
       "has": [
-        { "type": "host", "value": "dolarapi.com" },
-        { "type": "header", "key": "accept", "value": ".*text/markdown.*" }
+        {
+          "type": "host",
+          "value": "cl.dolarapi.com"
+        }
       ],
-      "dest": "/docs/index.md",
-      "headers": {
-        "Content-Type": "text/markdown; charset=utf-8",
-        "Vary": "Accept"
-      }
-    },
-    {
-      "src": "/",
-      "has": [{ "type": "host", "value": "cl.dolarapi.com" }],
       "dest": "/docs/chile/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "ve.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ve.dolarapi.com"
+        }
+      ],
       "dest": "/docs/venezuela/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "mx.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mx.dolarapi.com"
+        }
+      ],
       "dest": "/docs/mexico/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "bo.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bo.dolarapi.com"
+        }
+      ],
       "dest": "/docs/bolivia/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "uy.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "uy.dolarapi.com"
+        }
+      ],
       "dest": "/docs/uruguay/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "br.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "br.dolarapi.com"
+        }
+      ],
       "dest": "/docs/brasil/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "co.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "co.dolarapi.com"
+        }
+      ],
       "dest": "/docs/colombia/"
     },
     {
       "src": "/",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/",
       "headers": {
         "Vary": "Accept"
@@ -145,22 +214,42 @@
     },
     {
       "src": "/llms.txt",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/llms.txt"
     },
     {
       "src": "/llms-full.txt",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/llms-full.txt"
     },
     {
       "src": "/(?<region>[^/]+)/llms.txt",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/$region/llms.txt"
     },
     {
       "src": "/(?!docs/)(?<path>.*)\\.md",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/$path.md",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8"
@@ -168,32 +257,62 @@
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dolarapi.com"
+        }
+      ],
       "dest": "/docs/openapi.json"
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "cl.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "cl.dolarapi.com"
+        }
+      ],
       "dest": "/docs/chile/openapi.json"
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "ve.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "ve.dolarapi.com"
+        }
+      ],
       "dest": "/docs/venezuela/openapi.json"
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "uy.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "uy.dolarapi.com"
+        }
+      ],
       "dest": "/docs/uruguay/openapi.json"
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "br.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "br.dolarapi.com"
+        }
+      ],
       "dest": "/docs/brasil/openapi.json"
     },
     {
       "src": "/openapi.json",
-      "has": [{ "type": "host", "value": "co.dolarapi.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "co.dolarapi.com"
+        }
+      ],
       "dest": "/docs/colombia/openapi.json"
     },
     {
@@ -231,23 +350,7 @@
     },
     {
       "src": "/(.*)",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "dest": "/404.md",
-      "status": 404,
-      "headers": {
-        "Content-Type": "text/markdown; charset=utf-8",
-        "Vary": "Accept"
-      }
-    },
-    {
-      "src": "/(.*)",
-      "has": [{ "type": "header", "key": "accept", "value": ".*application/(problem\\+)?json.*" }],
-      "dest": "/api/json-error",
-      "status": 404
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/404.html",
+      "dest": "/api/agent-error",
       "status": 404
     }
   ]

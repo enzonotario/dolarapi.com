@@ -22,6 +22,12 @@ export const config = {
 
 const BYPASS = 'x-dolarapi-middleware-bypass'
 const VARY_ACCEPT = { Vary: 'Accept' }
+const CONDITIONAL_HEADERS = [
+  'if-match',
+  'if-none-match',
+  'if-modified-since',
+  'if-unmodified-since',
+]
 
 /**
  * @param {string} body
@@ -73,6 +79,9 @@ export default async function middleware(request) {
 
   const probeHeaders = new Headers(request.headers)
   probeHeaders.set(BYPASS, '1')
+  for (const name of CONDITIONAL_HEADERS)
+    probeHeaders.delete(name)
+
   try {
     const twinRes = await fetch(new URL(twin, url.origin), {
       method: 'GET',
@@ -88,7 +97,14 @@ export default async function middleware(request) {
     }
   }
   catch {
-    // fall through
+    return new Response('Markdown twin probe failed', {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...VARY_ACCEPT,
+      },
+    })
   }
 
   // Missing docs path with Accept: text/markdown

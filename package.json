@@ -28,6 +28,8 @@
     "cron:test": "vitest --config vite.config.js",
     "cron:test:ui": "vitest --ui",
     "cron:test:run": "vitest run",
+    "test:agentic": "vitest run tests/agentic/",
+    "test:agentic:integration": "pnpm run docs:build && pnpm run data:copy && vitest run tests/agentic/",
     "og:dev": "x-satori -t ./og/Template.vue -c og/config.js --dev",
     "og:build": "x-satori -t ./og/Template.vue -c og/config.js -o image.svg",
     "og:png": "node og/gen-png.js"

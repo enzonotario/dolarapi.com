@@ -75,8 +75,11 @@ function withVaryAccept(response) {
   if (!existing) {
     headers.set('Vary', 'Accept')
   }
-  else if (!/\bAccept\b/i.test(existing)) {
-    headers.set('Vary', `${existing}, Accept`)
+  else {
+    const parts = existing.split(',').map(part => part.trim()).filter(Boolean)
+    const hasAccept = parts.some(part => part.toLowerCase() === 'accept')
+    if (!hasAccept)
+      headers.set('Vary', [...parts, 'Accept'].join(', '))
   }
   return new Response(response.body, {
     status: response.status,
@@ -97,11 +100,12 @@ export async function onRequest(context) {
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return next()
 
-  if (isStaticAssetPath(pathname) && !pathname.endsWith('.md') && !pathname.endsWith('.html'))
-    return next()
+  const looksLikeStaticAsset = isStaticAssetPath(pathname)
+    && !pathname.endsWith('.md')
+    && !pathname.endsWith('.html')
 
   // Homepage / docs index: Markdown twin (CF redirects `/` → `/docs/` before origin).
-  if (isHomepagePath(pathname) && prefersMarkdown(accept)) {
+  if (!looksLikeStaticAsset && isHomepagePath(pathname) && prefersMarkdown(accept)) {
     const mdUrl = new URL('/docs/index.md', url.origin)
     const md = await env.ASSETS.fetch(mdUrl)
     if (md.ok) {
@@ -111,7 +115,7 @@ export async function onRequest(context) {
   }
 
   // Other docs pages: serve `.md` twin when requested.
-  if (pathname.startsWith('/docs') && prefersMarkdown(accept) && !pathname.endsWith('.md')) {
+  if (!looksLikeStaticAsset && pathname.startsWith('/docs') && prefersMarkdown(accept) && !pathname.endsWith('.md')) {
     const twin = docsMarkdownTwin(pathname)
     if (twin) {
       const md = await env.ASSETS.fetch(new URL(twin, url.origin))
@@ -124,17 +128,23 @@ export async function onRequest(context) {
 
   const response = await next()
 
-  if (response.status !== 404)
+  if (response.status !== 404) {
+    if (looksLikeStaticAsset)
+      return response
     return prefersMarkdown(accept) || prefersJson(accept) || isHomepagePath(pathname)
       ? withVaryAccept(response)
       : response
+  }
 
-  // Structured errors for static misses (empty CF 404s → agent-readable bodies).
+  // Structured errors for static misses (incl. /ar/v1/foo.json and empty CF 404s).
   if (isApiPath(pathname) || prefersJson(accept))
     return jsonResponse(buildJsonError(pathname), 404)
 
   if (prefersMarkdown(accept))
     return markdownResponse(buildMarkdownError(pathname), 404)
+
+  if (looksLikeStaticAsset)
+    return response
 
   // Prefer our HTML 404 body when the platform returned an empty/generic miss.
   const existingType = response.headers.get('Content-Type') || ''

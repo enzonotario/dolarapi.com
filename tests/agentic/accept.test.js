@@ -26,6 +26,13 @@ describe('negotiate / prefersMarkdown', () => {
     expect(prefersMarkdown('text/markdown;q=0, text/html')).toBe(false)
   })
 
+  it('respeta q=0 exacto aunque un comodín tenga q más alto', () => {
+    // text/html;q=0 must win specificity over text/*;q=1 → HTML excluded → Markdown
+    expect(prefersMarkdown('text/html;q=0, text/*;q=1, text/markdown;q=0.5')).toBe(true)
+    expect(negotiate('text/html;q=0, text/*;q=1, text/markdown;q=0.5', ['text/html', 'text/markdown']))
+      .toBe('text/markdown')
+  })
+
   it('sin Accept usa el default html', () => {
     expect(prefersMarkdown(null)).toBe(false)
     expect(negotiate(null, ['text/html', 'text/markdown'])).toBe('text/html')

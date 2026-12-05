@@ -1,32 +1,36 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { buildHtmlError, buildMarkdownError } from '../../lib/agentic/errors.js'
 
-const staticDir = join(process.cwd(), 'dist/static')
+describe('static agentic 404 artifact writers', () => {
+  it('genera 404.html y 404.md con links de recuperación (sin depender de dist/)', () => {
+    const dir = join(tmpdir(), `dolarapi-agentic-${Date.now()}`)
+    mkdirSync(dir, { recursive: true })
 
-describe('static agentic 404 artifacts', () => {
-  it('publica 404.html, 404.md y _routes.json en la raíz estática tras data:copy', () => {
-    expect(existsSync(join(staticDir, '404.html'))).toBe(true)
-    expect(existsSync(join(staticDir, '404.md'))).toBe(true)
-    expect(existsSync(join(staticDir, '_routes.json'))).toBe(true)
+    writeFileSync(join(dir, '404.html'), buildHtmlError('/'))
+    writeFileSync(join(dir, '404.md'), buildMarkdownError('/'))
 
-    const md = readFileSync(join(staticDir, '404.md'), 'utf8')
+    const md = readFileSync(join(dir, '404.md'), 'utf8')
     expect(md.length).toBeGreaterThan(20)
     expect(md).toContain('llms.txt')
     expect(md).toContain('sitemap.xml')
 
-    const html = readFileSync(join(staticDir, '404.html'), 'utf8')
+    const html = readFileSync(join(dir, '404.html'), 'utf8')
     expect(html).toContain('<h1>404')
     expect(html).toContain('llms.txt')
+  })
 
-    const routes = JSON.parse(readFileSync(join(staticDir, '_routes.json'), 'utf8'))
+  it('public-routes.json incluye catch-all para Pages Functions', () => {
+    const routes = JSON.parse(readFileSync(join(process.cwd(), 'public-routes.json'), 'utf8'))
     expect(routes.include).toContain('/*')
   })
 
-  it('homepage incluye JSON-LD SoftwareApplication', () => {
-    const html = readFileSync(join(staticDir, 'docs/index.html'), 'utf8')
-    expect(html).toContain('application/ld+json')
-    expect(html).toContain('SoftwareApplication')
-    expect(html).toContain('DolarApi.com')
+  it('homepage source incluye JSON-LD SoftwareApplication', () => {
+    const src = readFileSync(join(process.cwd(), 'docs/index.md'), 'utf8')
+    expect(src).toContain('application/ld+json')
+    expect(src).toContain('SoftwareApplication')
+    expect(src).toContain('DolarApi.com')
   })
 })
