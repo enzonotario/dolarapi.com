@@ -91,6 +91,16 @@ export const CONFIRMACIONES_ATIPICAS_POR_DEFECTO = 3
 export const TOLERANCIA_CONFIRMACION_PORCENTUAL = 5
 
 /**
+ * Indica si un valor puede usarse como referencia de confirmación.
+ *
+ * @param {number} valor
+ * @returns {boolean}
+ */
+function esValorConfirmable(valor) {
+  return Number.isFinite(valor) && valor > 0
+}
+
+/**
  * Devuelve la cantidad de confirmaciones necesarias.
  *
  * @returns {number} Confirmaciones necesarias para aceptar una cotización atípica.
@@ -114,6 +124,11 @@ export function confirmacionesAtipicas() {
  * mismos campos y dentro de la tolerancia, en `confirmaciones` ejecuciones
  * consecutivas. Un pico aislado no llega a confirmarse.
  *
+ * Una referencia pendiente inválida (0, negativa o no finita) no cuenta como
+ * repetición: sirve para no bloquear la recuperación frente a un valor
+ * publicado inválido, pero no demuestra similitud entre candidatos. Tampoco
+ * se confirma un candidato inválido, aunque el umbral sea 1.
+ *
  * @param {object | undefined} pendiente Registro previo de la moneda.
  * @param {object} nueva Cotización atípica recibida.
  * @param {string[]} campos Campos atípicos de la cotización nueva.
@@ -128,11 +143,14 @@ export function registrarAtipica(
   confirmaciones = confirmacionesAtipicas(),
 ) {
   const valores = Object.fromEntries(campos.map(campo => [campo, nueva[campo]]))
+  const valoresConfirmables = campos.every(campo => esValorConfirmable(valores[campo]))
 
   const repetida = pendiente != null
+    && valoresConfirmables
     && Object.keys(pendiente.valores).length === campos.length
     && campos.every(campo =>
       campo in pendiente.valores
+      && esValorConfirmable(pendiente.valores[campo])
       && !esValorAtipico(
         valores[campo],
         pendiente.valores[campo],
@@ -147,6 +165,6 @@ export function registrarAtipica(
 
   return {
     pendiente: registro,
-    confirmada: registro.repeticiones >= confirmaciones,
+    confirmada: valoresConfirmables && registro.repeticiones >= confirmaciones,
   }
 }

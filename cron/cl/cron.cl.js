@@ -35,10 +35,9 @@ export default async function () {
     const cotizacionNueva = valoresNuevos.find(item => item && item.moneda === cotizacion.moneda)
 
     if (!cotizacionNueva) {
-      if (pendientes[cotizacion.moneda]) {
-        pendientesNuevos[cotizacion.moneda] = pendientes[cotizacion.moneda]
-      }
-
+      // Si la moneda no viene en esta corrida, se conserva la cotización
+      // publicada pero se reinicia el contador de atípicas: la recuperación
+      // exige apariciones consecutivas del mismo candidato.
       return cotizacion
     }
 

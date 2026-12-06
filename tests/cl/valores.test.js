@@ -122,4 +122,24 @@ describe('registrarAtipica', () => {
     process.env.DOLARAPI_CONFIRMACIONES_ATIPICAS = '0'
     expect(confirmacionesAtipicas()).toBe(3)
   })
+
+  it('no cuenta una referencia pendiente inválida como repetición', () => {
+    const invalida = { compra: 0, venta: 974.1, ultimoCierre: 865.9 }
+    const valida = { compra: 1000, venta: 974.1, ultimoCierre: 865.9 }
+
+    const { pendiente } = registrarAtipica(undefined, invalida, campos, 3)
+    const siguiente = registrarAtipica(pendiente, valida, campos, 3)
+
+    expect(siguiente.pendiente.repeticiones).toBe(1)
+    expect(siguiente.confirmada).toBe(false)
+  })
+
+  it('no confirma valores inválidos aunque el umbral sea uno', () => {
+    const invalida = { compra: 0, venta: -1, ultimoCierre: 865.9 }
+
+    expect(registrarAtipica(undefined, invalida, campos, 1)).toMatchObject({
+      confirmada: false,
+      pendiente: { repeticiones: 1 },
+    })
+  })
 })

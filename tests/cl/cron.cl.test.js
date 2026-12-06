@@ -52,9 +52,10 @@ const cotizacionNormal = {
 }
 
 function cotizacionesEscritas() {
-  const llamada = mocks.escribirRutaRegion.mock.calls.find(
+  const llamadas = mocks.escribirRutaRegion.mock.calls.filter(
     ([region, ruta]) => region === 'cl' && ruta === '/cotizaciones',
   )
+  const llamada = llamadas.at(-1)
 
   return llamada ? llamada[2] : []
 }
@@ -159,11 +160,33 @@ describe('cron.cl.js', () => {
     await cron()
     expect(mocks.estado['cl/cotizaciones-atipicas']).toEqual({})
 
+    mocks.escribirRutaRegion.mockClear()
     mocks.extraer.mockResolvedValue([cotizacionAtipica])
     await cron()
     expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(1)
 
     const usd = cotizacionesEscritas().find(c => c.moneda === 'USD')
     expect(usd.compra).toBe(863.86)
+  })
+
+  it('reinicia el contador pendiente si la moneda falta en una ejecución', async () => {
+    mocks.extraer.mockResolvedValue([cotizacionAtipica])
+    await cron()
+    expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(1)
+
+    mocks.extraer.mockResolvedValue([])
+    await cron()
+    expect(mocks.estado['cl/cotizaciones-atipicas']).toEqual({})
+
+    mocks.extraer.mockResolvedValue([cotizacionAtipica])
+    await cron()
+    expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(1)
+
+    mocks.escribirRutaRegion.mockClear()
+    mocks.extraer.mockResolvedValue([cotizacionAtipica])
+    await cron()
+
+    expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(2)
+    expect(cotizacionesEscritas().find(c => c.moneda === 'USD').compra).toBe(863.86)
   })
 })
