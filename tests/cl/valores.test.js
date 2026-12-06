@@ -1,15 +1,38 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import process from 'node:process'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   camposAtipicos,
+  confirmacionesAtipicas,
   esValorAtipico,
   maxVariacionPorcentual,
+  registrarAtipica,
 } from '@/utils/valores.js'
 
-describe('valores atípicos', () => {
-  afterEach(() => {
-    delete process.env.DOLARAPI_MAX_VARIACION_PORCENTUAL
-  })
+const VARIABLES = [
+  'DOLARAPI_MAX_VARIACION_PORCENTUAL',
+  'DOLARAPI_CONFIRMACIONES_ATIPICAS',
+]
+const entornoOriginal = {}
 
+beforeEach(() => {
+  for (const variable of VARIABLES) {
+    entornoOriginal[variable] = process.env[variable]
+    delete process.env[variable]
+  }
+})
+
+afterEach(() => {
+  for (const variable of VARIABLES) {
+    if (entornoOriginal[variable] === undefined) {
+      delete process.env[variable]
+    }
+    else {
+      process.env[variable] = entornoOriginal[variable]
+    }
+  }
+})
+
+describe('valores atípicos', () => {
   it('marca como atípico el valor 863863863 del issue #47', () => {
     const anterior = {
       compra: 863.86,
@@ -57,5 +80,46 @@ describe('valores atípicos', () => {
     expect(maxVariacionPorcentual()).toBe(5)
     expect(esValorAtipico(106, 100)).toBe(true)
     expect(esValorAtipico(103, 100)).toBe(false)
+  })
+})
+
+describe('registrarAtipica', () => {
+  const nueva = { compra: 971.2, venta: 974.1, ultimoCierre: 865.9 }
+  const campos = ['compra', 'venta']
+
+  it('confirma tras repetirse la cantidad configurada de veces', () => {
+    let pendiente
+    const resultados = []
+    for (let i = 0; i < 3; i++) {
+      const resultado = registrarAtipica(pendiente, nueva, campos, 3)
+      pendiente = resultado.pendiente
+      resultados.push(resultado.confirmada)
+    }
+
+    expect(resultados).toEqual([false, false, true])
+    expect(pendiente.repeticiones).toBe(3)
+  })
+
+  it('reinicia el conteo si el valor atípico cambia', () => {
+    const { pendiente } = registrarAtipica(undefined, nueva, campos, 3)
+    const distinta = { ...nueva, compra: 863863863 }
+
+    expect(registrarAtipica(pendiente, distinta, campos, 3).pendiente.repeticiones).toBe(1)
+  })
+
+  it('reinicia el conteo si cambian los campos atípicos', () => {
+    const { pendiente } = registrarAtipica(undefined, nueva, campos, 3)
+
+    expect(registrarAtipica(pendiente, nueva, ['compra'], 3).pendiente.repeticiones).toBe(1)
+  })
+
+  it('usa 3 confirmaciones por defecto y respeta la variable de entorno', () => {
+    expect(confirmacionesAtipicas()).toBe(3)
+
+    process.env.DOLARAPI_CONFIRMACIONES_ATIPICAS = '5'
+    expect(confirmacionesAtipicas()).toBe(5)
+
+    process.env.DOLARAPI_CONFIRMACIONES_ATIPICAS = '0'
+    expect(confirmacionesAtipicas()).toBe(3)
   })
 })

@@ -2,10 +2,14 @@ import tryToCatch from 'try-to-catch'
 import extraer from '@/cl/investing.extractor.cl.js'
 import { grupo, logError } from '@/log.js'
 import {
+  escribirEstadoRegion,
   escribirRutaRegion,
+  leerEstadoRegion,
   leerRutaRegion,
 } from '@/utils/rutas.js'
-import { camposAtipicos } from '@/utils/valores.js'
+import { camposAtipicos, registrarAtipica } from '@/utils/valores.js'
+
+const ESTADO_ATIPICAS = 'cotizaciones-atipicas'
 
 export default async function () {
   const log = grupo({
@@ -24,16 +28,45 @@ export default async function () {
     return
   }
 
+  const pendientes = leerEstadoRegion('cl', ESTADO_ATIPICAS) || {}
+  const pendientesNuevos = {}
+
   const cotizaciones = valoresActuales.map((cotizacion) => {
     const cotizacionNueva = valoresNuevos.find(item => item && item.moneda === cotizacion.moneda)
 
     if (!cotizacionNueva) {
+      if (pendientes[cotizacion.moneda]) {
+        pendientesNuevos[cotizacion.moneda] = pendientes[cotizacion.moneda]
+      }
+
       return cotizacion
     }
 
     const campos = camposAtipicos(cotizacionNueva, cotizacion)
 
     if (campos.length > 0) {
+      const { pendiente, confirmada } = registrarAtipica(
+        pendientes[cotizacion.moneda],
+        cotizacionNueva,
+        campos,
+      )
+
+      if (confirmada) {
+        log.warn({
+          moneda: cotizacion.moneda,
+          campos,
+          repeticiones: pendiente.repeticiones,
+          valorAnterior: Object.fromEntries(
+            campos.map(campo => [campo, cotizacion[campo]]),
+          ),
+          msg: 'Cotización atípica aceptada tras repetirse en ejecuciones consecutivas',
+        })
+
+        return cotizacionNueva
+      }
+
+      pendientesNuevos[cotizacion.moneda] = pendiente
+
       log.warn({
         moneda: cotizacion.moneda,
         campos,
@@ -43,6 +76,7 @@ export default async function () {
         valorNuevo: Object.fromEntries(
           campos.map(campo => [campo, cotizacionNueva[campo]]),
         ),
+        repeticiones: pendiente.repeticiones,
         msg: 'Cotización descartada por variación atípica',
       })
 
@@ -64,6 +98,7 @@ export default async function () {
   })
 
   escribirRutaRegion('cl', '/cotizaciones', cotizaciones)
+  escribirEstadoRegion('cl', ESTADO_ATIPICAS, pendientesNuevos)
 
   log.info('Fin')
 }
