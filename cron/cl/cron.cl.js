@@ -28,6 +28,16 @@ export default async function () {
     return
   }
 
+  // El extractor devuelve [] cuando no es horario de scraping (solo corre a
+  // las 12 y 20 UTC). Una corrida así no aporta datos: no debe reescribir las
+  // cotizaciones ni borrar los candidatos atípicos pendientes, porque las
+  // confirmaciones se cuentan entre extracciones efectivas.
+  if (valoresNuevos.length === 0) {
+    log.info('Sin cotizaciones extraídas; se conserva el estado')
+    log.info('Fin')
+    return
+  }
+
   const pendientes = leerEstadoRegion('cl', ESTADO_ATIPICAS) || {}
   const pendientesNuevos = {}
 
