@@ -45,6 +45,11 @@ function handleRegionSelect(selectedRegion) {
 
         <main class="main">
           <LatamMap :regions="region.regions" @select="handleRegionSelect" />
+
+          <div class="banner-wrapper my-12!">
+            <Ads />
+          </div>
+
           <HomeOverview />
         </main>
 
@@ -56,16 +61,11 @@ function handleRegionSelect(selectedRegion) {
             </h2>
             <SponsorsAvatars :size="52" />
           </div>
-
-          <div class="banner-wrapper">
-            <Ads />
-          </div>
         </section>
       </div>
     </div>
 
-    <hr>
-    <section class="mt-24 -mb-24 flex justify-center">
+    <section class="flex justify-center">
       <a
         href="https://malvinas.argentinadatos.com/"
         target="_blank"
