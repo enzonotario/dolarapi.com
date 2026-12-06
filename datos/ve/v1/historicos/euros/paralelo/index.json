@@ -2230,5 +2230,13 @@
     "promedio": 1168.201577,
     "fecha": "2026-12-04",
     "moneda": "EUR"
+  },
+  {
+    "fuente": "paralelo",
+    "compra": null,
+    "venta": null,
+    "promedio": 1173.490881,
+    "fecha": "2026-12-06",
+    "moneda": "EUR"
   }
 ]

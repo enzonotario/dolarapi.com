@@ -16,15 +16,23 @@ function fechaHoyVe() {
     .slice(0, 10)
 }
 
+/**
+ * Recorta a hoy (VET) una fecha que todavía no ocurrió, como la fecha valor
+ * que el BCV publica por adelantado.
+ *
+ * Se compara el instante y no el día escrito en el texto: una captura
+ * paralelo guardada en UTC entre las 20:00 y las 24:00 VET ya tiene el día UTC
+ * siguiente, pero no es futura y debe conservar su hora.
+ *
+ * @param {string} fechaActualizacion
+ * @returns {string} La misma fecha si no es futura, o el inicio de hoy en VET.
+ */
 function clampearFechaHoy(fechaActualizacion) {
   if (!fechaActualizacion)
     return fechaActualizacion
 
-  const hoy = fechaHoyVe()
-  const fechaStr = fechaActualizacion.slice(0, 10)
-
-  if (fechaStr > hoy)
-    return `${hoy}${fechaActualizacion.slice(10)}`
+  if (new Date(fechaActualizacion).getTime() > Date.now())
+    return `${fechaHoyVe()}T00:00:00-04:00`
 
   return fechaActualizacion
 }

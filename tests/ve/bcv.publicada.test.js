@@ -116,4 +116,56 @@ describe('obtenerCotizacionActual', () => {
 
     expect(obtenerCotizacionActual(db, 'USD', 'oficial')).toBeNull()
   })
+
+  it('no altera la hora de una cotización paralelo capturada entre las 20:00 y las 24:00 VET', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-07T02:00:00.000Z'))
+
+    try {
+      db = crearDb()
+
+      insertarCotizacion(db, {
+        moneda: 'USD',
+        fuente: 'paralelo',
+        nombre: 'Paralelo',
+        compra: null,
+        venta: null,
+        promedio: 1081.2,
+        fechaActualizacion: '2026-12-07T01:00:00.000Z',
+      })
+
+      const actual = obtenerCotizacionActual(db, 'USD', 'paralelo')
+
+      expect(actual.fechaActualizacion).toBe('2026-12-07T01:00:00.000Z')
+    }
+    finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('recorta a hoy VET una fecha valor futura del BCV', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-07T02:00:00.000Z'))
+
+    try {
+      db = crearDb()
+
+      insertarCotizacion(db, {
+        moneda: 'USD',
+        fuente: 'oficial',
+        nombre: 'Dólar',
+        compra: null,
+        venta: null,
+        promedio: 936.3518,
+        fechaActualizacion: '2026-12-07T00:00:00-04:00',
+      })
+
+      const actual = obtenerCotizacionActual(db, 'USD', 'oficial')
+
+      expect(actual.fechaActualizacion).toBe('2026-12-06T00:00:00-04:00')
+    }
+    finally {
+      vi.useRealTimers()
+    }
+  })
 })
