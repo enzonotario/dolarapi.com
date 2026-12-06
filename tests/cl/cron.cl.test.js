@@ -174,9 +174,10 @@ describe('cron.cl.js', () => {
     await cron()
     expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(1)
 
-    mocks.extraer.mockResolvedValue([])
+    // Extracción efectiva en la que no viene USD.
+    mocks.extraer.mockResolvedValue([{ ...cotizacionNormal, moneda: 'EUR', nombre: 'Euro' }])
     await cron()
-    expect(mocks.estado['cl/cotizaciones-atipicas']).toEqual({})
+    expect(mocks.estado['cl/cotizaciones-atipicas'].USD).toBeUndefined()
 
     mocks.extraer.mockResolvedValue([cotizacionAtipica])
     await cron()
@@ -188,5 +189,43 @@ describe('cron.cl.js', () => {
 
     expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(2)
     expect(cotizacionesEscritas().find(c => c.moneda === 'USD').compra).toBe(863.86)
+  })
+
+  it('las corridas sin extracción (fuera de horario) no reinician las confirmaciones', async () => {
+    const almacenadoErroneo = [{
+      ...valoresActuales[0],
+      compra: 971971971,
+      venta: 974974974,
+    }]
+    const correcta = {
+      ...cotizacionNormal,
+      compra: 971.2,
+      venta: 974.1,
+      ultimoCierre: 865.9,
+    }
+
+    mocks.leerRutaRegion.mockResolvedValue(almacenadoErroneo)
+
+    // 12 UTC, horas fuera de horario, 20 UTC, más horas fuera de horario, 12 UTC.
+    const corridas = [[correcta], [], [], [correcta], [], [], [correcta]]
+
+    for (const extraccion of corridas) {
+      mocks.extraer.mockResolvedValue(extraccion)
+      await cron()
+    }
+
+    expect(mocks.estado['cl/cotizaciones-atipicas']).toEqual({})
+    const usd = cotizacionesEscritas().find(c => c.moneda === 'USD')
+    expect(usd.compra).toBe(971.2)
+  })
+
+  it('una corrida sin extracción no escribe cotizaciones ni estado', async () => {
+    mocks.estado['cl/cotizaciones-atipicas'] = { USD: { valores: { compra: 971.2 }, repeticiones: 2 } }
+    mocks.extraer.mockResolvedValue([])
+
+    await cron()
+
+    expect(mocks.escribirRutaRegion).not.toHaveBeenCalled()
+    expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(2)
   })
 })
