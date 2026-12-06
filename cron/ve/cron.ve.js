@@ -54,7 +54,7 @@ export default async function () {
     })
   }
 
-  const [errorEndpoints] = await tryToCatch(generarEndpoints, log)
+  const [errorEndpoints] = await tryToCatch(generarEndpoints)
 
   if (errorEndpoints) {
     logError(log, errorEndpoints, {
@@ -178,33 +178,45 @@ async function guardarEnDb({ dolarBcv, dolaresYadio, euroBcv, euroYadio }, log) 
   }
 }
 
-async function generarEndpoints(log) {
+/**
+ * Devuelve la última cotización publicada para una moneda y fuente, sin
+ * filtrar por fecha.
+ *
+ * El BCV publica con anticipación la cotización con fecha valor del próximo
+ * día hábil. Si se descartan las fechas futuras, el endpoint queda congelado
+ * en la cotización anterior hasta que la fecha se cumple (issue #88). La fecha
+ * se recorta a hoy al generar el endpoint para no exponer fechas futuras.
+ *
+ * @param {object} db
+ * @param {string} moneda
+ * @param {string} fuente
+ * @returns {object|null} Cotización actual, con la fecha recortada a hoy, o
+ * `null` si no existe.
+ */
+export function obtenerCotizacionActual(db, moneda, fuente) {
+  const fila = db
+    .prepare(`SELECT * FROM cotizaciones
+     WHERE moneda = ? AND fuente = ?
+     ORDER BY fechaActualizacion DESC
+     LIMIT 1`)
+    .get(moneda, fuente)
+
+  if (!fila)
+    return null
+
+  return {
+    ...fila,
+    fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion),
+  }
+}
+
+async function generarEndpoints() {
   const db = abrirBD(RUTA_DB)
-  const hoy = fechaHoyVe()
 
-  function obtenerActual(moneda, fuente) {
-    return db
-      .prepare(`SELECT * FROM cotizaciones
-       WHERE moneda = ? AND fuente = ? AND date(fechaActualizacion) <= ?
-       ORDER BY fechaActualizacion DESC
-       LIMIT 1`)
-      .get(moneda, fuente, hoy)
-  }
-
-  function filaAEndpoint(fila) {
-    if (!fila)
-      return null
-
-    return {
-      ...fila,
-      fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion),
-    }
-  }
-
-  const usdOficial = filaAEndpoint(obtenerActual('USD', 'oficial'))
-  const usdParalelo = filaAEndpoint(obtenerActual('USD', 'paralelo'))
-  const eurOficial = filaAEndpoint(obtenerActual('EUR', 'oficial'))
-  const eurParalelo = filaAEndpoint(obtenerActual('EUR', 'paralelo'))
+  const usdOficial = obtenerCotizacionActual(db, 'USD', 'oficial')
+  const usdParalelo = obtenerCotizacionActual(db, 'USD', 'paralelo')
+  const eurOficial = obtenerCotizacionActual(db, 'EUR', 'oficial')
+  const eurParalelo = obtenerCotizacionActual(db, 'EUR', 'paralelo')
 
   const orden = ['oficial', 'paralelo']
 
