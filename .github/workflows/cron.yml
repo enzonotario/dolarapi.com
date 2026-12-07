@@ -1,6 +1,11 @@
 name: CRON
 
 on:
+  # Reemplaza QStash → cron.dolarapi.com (Vercel). Horarios en UTC.
+  schedule:
+    - cron: '0 12-21 * * 1-5' # Lun–Vie, cada hora 12–21
+    - cron: '0 12,15,18,21 * * 0,6' # Sáb–Dom, cada 3 h 12–21
+    - cron: '1 4 * * *' # Diario 04:01, solo VE
   workflow_dispatch:
     inputs:
       region:
@@ -84,7 +89,8 @@ jobs:
       - name: Run cron
         run: pnpm run cron:run
         env:
-          CRON_REGION: ${{ inputs.region }}
+          # workflow_dispatch usa inputs.region; el schedule 04:01 solo corre VE.
+          CRON_REGION: ${{ github.event_name == 'workflow_dispatch' && inputs.region || (github.event.schedule == '1 4 * * *' && 've' || '') }}
 
       - name: Run og
         run: pnpm run og:png
