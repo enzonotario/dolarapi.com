@@ -103,6 +103,21 @@ jobs:
           git config --global user.email 'actions@github.com'
 
           git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
           timestamp=$(date -u)
           git commit -m "chore: update data $timestamp"
-          git push
+
+          # Evita rechazo si main avanzó durante el job (p. ej. push de CI/docs).
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt), retrying..."
+            sleep $((attempt * 2))
+          done
+          exit 1
