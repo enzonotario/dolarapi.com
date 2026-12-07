@@ -9782,5 +9782,21 @@
     "promedio": 1168.201577,
     "fecha": "2026-12-04",
     "moneda": "EUR"
+  },
+  {
+    "fuente": "oficial",
+    "compra": null,
+    "venta": null,
+    "promedio": 1013.25437333,
+    "fecha": "2026-12-07",
+    "moneda": "EUR"
+  },
+  {
+    "fuente": "paralelo",
+    "compra": null,
+    "venta": null,
+    "promedio": 1165.131805,
+    "fecha": "2026-12-07",
+    "moneda": "EUR"
   }
 ]
