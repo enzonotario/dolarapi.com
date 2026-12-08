@@ -245,6 +245,114 @@
         ]
       }
     },
+    "/v1/dolares/oficial/ultimo": {
+      "get": {
+        "summary": "Dólar Oficial (último publicado)",
+        "tags": [
+          "Cotización actual Dólares"
+        ],
+        "description": "Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usar /v1/dolares/oficial.",
+        "responses": {
+          "200": {
+            "description": "Devuelve la última cotización publicada del Dólar Oficial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "x-stoplight": {
+                    "id": "ce96aa7960850"
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
+                      "compra": 123.99,
+                      "venta": 132.99
+                    }
+                  },
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "Cotizacion"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-dolar-oficial-ultimo",
+        "x-data-source": [
+          "[BCV](https://www.bcv.org.ve/)"
+        ]
+      }
+    },
     "/v1/dolares/paralelo": {
       "get": {
         "summary": "Dólar Paralelo",
@@ -658,6 +766,107 @@
           }
         },
         "operationId": "get-euro-oficial",
+        "x-data-source": [
+          "[BCV](https://www.bcv.org.ve/)"
+        ]
+      }
+    },
+    "/v1/euros/oficial/ultimo": {
+      "get": {
+        "summary": "Euro Oficial (último publicado)",
+        "tags": [
+          "Cotización actual Euros"
+        ],
+        "description": "Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usar /v1/euros/oficial.",
+        "responses": {
+          "200": {
+            "description": "Devuelve la última cotización publicada del Euro Oficial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string",
+                      "description": "Fuente de la cotización cuando aplica."
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "promedio": {
+                      "type": "number",
+                      "description": "Promedio publicado por la fuente cuando no hay compra/venta separadas.",
+                      "nullable": true
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "promedio",
+                    "fuente",
+                    "nombre",
+                    "fechaActualizacion"
+                  ],
+                  "title": "CotizacionMoneda"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or casa/moneda).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-euro-oficial-ultimo",
         "x-data-source": [
           "[BCV](https://www.bcv.org.ve/)"
         ]
