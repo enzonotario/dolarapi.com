@@ -15,8 +15,10 @@ const spec = setRegionForSidebar('ar')
 <OAOperation :spec="spec" operationId="get-ambito-dolares" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -45,6 +47,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve todas las cotizaciones
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -58,8 +63,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-oficial" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -88,6 +95,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -101,8 +111,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-bna" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización del dólar Banco Nación según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -131,6 +143,9 @@ Devuelve la cotización del dólar Banco Nación según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar BNA
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -144,8 +159,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-blue" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -174,6 +191,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Blue
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -187,8 +207,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-bolsa" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -217,6 +239,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Bolsa
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -230,8 +255,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-contadoconliqui" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -260,6 +287,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Contado con liquidación
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -273,8 +303,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-tarjeta" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -303,6 +335,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve el valor del Dólar Tarjeta
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -316,8 +351,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-mayorista" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -346,6 +383,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Mayorista
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
@@ -359,8 +399,10 @@ Source of truth for paths and schemas: https://dolarapi.com/openapi.json
 <OAOperation :spec="spec" operationId="get-ambito-dolar-cripto" :hide-branding="true">
 
 <template #description="description">
-
-Devuelve la cotización según Ámbito Financiero.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -389,6 +431,9 @@ Devuelve la cotización según Ámbito Financiero.
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Cripto
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

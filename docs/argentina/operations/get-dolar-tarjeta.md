@@ -13,8 +13,10 @@ const spec = setRegionForSidebar('ar')
 <OAOperation :spec="spec" operationId="get-dolar-tarjeta" :hide-branding="false">
 
 <template #description="description">
-
-Es el valor de la cotización del dólar estadounidense en el mercado oficial, más el impuesto a las ganancias (30%).
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -43,6 +45,9 @@ Es el valor de la cotización del dólar estadounidense en el mercado oficial, m
 ### Responses
 
 - `200` — Devuelve el valor del Dólar Tarjeta
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

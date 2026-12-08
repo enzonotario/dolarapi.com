@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('mx')
 <OAOperation :spec="spec" operationId="get-cotizaciones" :hide-branding="false">
 
 <template #description="description">
-
-Cotizaciones de las monedas más utilizadas en Mexico
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotizaciones de las monedas más utilizadas en Mexico
 ### Responses
 
 - `200` — Devuelve las cotizaciones de las monedas más utilizadas en Mexico
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

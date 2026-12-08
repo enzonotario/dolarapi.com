@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('ve')
 <OAOperation :spec="spec" operationId="get-historicos-euros" :hide-branding="false">
 
 <template #description="description">
-
-Devuelve el último valor de cada día para Euro oficial y paralelo, ordenados por fecha
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 

@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('uy')
 <OAOperation :spec="spec" operationId="get-cotizaciones" :hide-branding="false">
 
 <template #description="description">
-
-Cotizaciones de las monedas más utilizadas en Uruguay
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotizaciones de las monedas más utilizadas en Uruguay
 ### Responses
 
 - `200` — Devuelve las cotizaciones de las monedas más utilizadas en Uruguay
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

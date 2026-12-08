@@ -13,8 +13,10 @@ const spec = setRegionForSidebar('ar')
 <OAOperation :spec="spec" operationId="get-dolar-oficial" :hide-branding="false">
 
 <template #description="description">
-
-Cotización del dólar estadounidense en el mercado oficial. Es decir, el precio de compra y venta de dólares en bancos y casas de cambio autorizadas por el Banco Central de la República Argentina (BCRA).
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -43,6 +45,9 @@ Cotización del dólar estadounidense en el mercado oficial. Es decir, el precio
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

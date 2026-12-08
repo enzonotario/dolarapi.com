@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('ve')
 <OAOperation :spec="spec" operationId="get-dolar-oficial" :hide-branding="false">
 
 <template #description="description">
-
-Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-dolar-oficial-ultimo).
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 

@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('ve')
 <OAOperation :spec="spec" operationId="get-estado" :hide-branding="false">
 
 <template #description="description">
-
-Estado de la API
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 </template>
 

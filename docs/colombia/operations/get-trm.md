@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('co')
 <OAOperation :spec="spec" operationId="get-trm" :hide-branding="false">
 
 <template #description="description">
-
-Tasa de Cambio Representativa del Mercado (TRM) oficial de Colombia publicada por la Superintendencia Financiera
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Tasa de Cambio Representativa del Mercado (TRM) oficial de Colombia publicada po
 ### Responses
 
 - `200` — Retorna la TRM oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

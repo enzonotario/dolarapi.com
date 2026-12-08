@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('ve')
 <OAOperation :spec="spec" operationId="get-dolares" :hide-branding="false">
 
 <template #description="description">
-
-Devuelve las distintas cotizaciones del Dólar en Venezuela
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 

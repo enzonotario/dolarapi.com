@@ -13,8 +13,10 @@ const spec = setRegionForSidebar('ar')
 <OAOperation :spec="spec" operationId="get-cotizaciones" :hide-branding="false">
 
 <template #description="description">
-
-Devuelve la cotización de todas las monedas.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -43,6 +45,9 @@ Devuelve la cotización de todas las monedas.
 ### Responses
 
 - `200` — Devuelve todas las cotizaciones
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

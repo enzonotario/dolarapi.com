@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('co')
 <OAOperation :spec="spec" operationId="get-cotizaciones" :hide-branding="false">
 
 <template #description="description">
-
-Cotizaciones de las principales monedas en pesos colombianos
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotizaciones de las principales monedas en pesos colombianos
 ### Responses
 
 - `200` — Retorna las cotizaciones
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

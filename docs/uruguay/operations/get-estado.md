@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('uy')
 <OAOperation :spec="spec" operationId="get-estado" :hide-branding="false">
 
 <template #description="description">
-
-
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 </template>
 
@@ -79,6 +81,8 @@ const spec = setRegionForSidebar('uy')
 
 Estado de la API
 
+Estado de la API
+
 ### Servers
 
 - https://uy.dolarapi.com — Producción
@@ -87,6 +91,9 @@ Estado de la API
 ### Responses
 
 - `200` — Devuelve el estado de la API
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

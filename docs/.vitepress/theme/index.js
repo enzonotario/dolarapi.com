@@ -1,4 +1,4 @@
-import { theme, useTheme } from 'vitepress-openapi/client'
+import { OAMarkdown, theme, useTheme } from 'vitepress-openapi/client'
 import DefaultTheme from 'vitepress/theme'
 import CopyOrDownloadAsMarkdownButtons from 'vitepress-plugin-llms/vitepress-components/CopyOrDownloadAsMarkdownButtons.vue'
 import { useECharts } from '../plugins/echarts'
@@ -46,6 +46,7 @@ export default {
     for (const [name, component] of Object.entries(chartComponents))
       app.component(name, component)
 
+    app.component('OAMarkdown', OAMarkdown)
     app.component('IndexDemo', IndexDemo)
     app.component('SponsorsAvatars', SponsorsAvatars)
     app.component('DataSources', DataSources)

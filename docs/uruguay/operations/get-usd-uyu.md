@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('uy')
 <OAOperation :spec="spec" operationId="get-usd-uyu" :hide-branding="false">
 
 <template #description="description">
-
-Cotización del dólar estadounidense en pesos uruguayos
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotización del dólar estadounidense en pesos uruguayos
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Estadounidense
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

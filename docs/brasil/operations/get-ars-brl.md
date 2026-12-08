@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('br')
 <OAOperation :spec="spec" operationId="get-ars-brl" :hide-branding="false">
 
 <template #description="description">
-
-Cotação do peso argentino em reais brasileiros
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotação do peso argentino em reais brasileiros
 ### Responses
 
 - `200` — Retorna a cotação do Peso Argentino
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

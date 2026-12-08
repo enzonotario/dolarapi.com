@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('co')
 <OAOperation :spec="spec" operationId="get-eur-cop" :hide-branding="false">
 
 <template #description="description">
-
-Cotización del euro en pesos colombianos
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -91,6 +93,9 @@ Cotización del euro en pesos colombianos
 ### Responses
 
 - `200` — Retorna la cotización del Euro
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

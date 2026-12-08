@@ -60,8 +60,10 @@ const spec = setRegionForSidebar('ve')
 <OAOperation :spec="spec" operationId="get-historicos-euros-fecha" :hide-branding="false">
 
 <template #description="description">
-
-Devuelve las cotizaciones del Euro oficial y paralelo para una fecha específica (en formato `YYYY/MM/DD`)
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 

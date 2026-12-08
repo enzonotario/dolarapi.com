@@ -13,8 +13,10 @@ const spec = setRegionForSidebar('ar')
 <OAOperation :spec="spec" operationId="get-dolar-cripto" :hide-branding="false">
 
 <template #description="description">
-
-Cotización del dólar estadounidense en el mercado de criptomonedas. Es decir, el precio de compra y venta de dólares en el mercado de criptoactivos.
+  <OAMarkdown
+    v-if="description.operation.description"
+    :content="description.operation.description"
+  />
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -43,6 +45,9 @@ Cotización del dólar estadounidense en el mercado de criptomonedas. Es decir, 
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Cripto
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 
