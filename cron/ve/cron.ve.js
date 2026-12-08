@@ -16,15 +16,23 @@ function fechaHoyVe() {
     .slice(0, 10)
 }
 
+/**
+ * Recorta a hoy (VET) una fecha que todavía no ocurrió, como la fecha valor
+ * que el BCV publica por adelantado.
+ *
+ * Se compara el instante y no el día escrito en el texto: una captura
+ * paralelo guardada en UTC entre las 20:00 y las 24:00 VET ya tiene el día UTC
+ * siguiente, pero no es futura y debe conservar su hora.
+ *
+ * @param {string} fechaActualizacion
+ * @returns {string}
+ */
 function clampearFechaHoy(fechaActualizacion) {
   if (!fechaActualizacion)
     return fechaActualizacion
 
-  const hoy = fechaHoyVe()
-  const fechaStr = fechaActualizacion.slice(0, 10)
-
-  if (fechaStr > hoy)
-    return `${hoy}${fechaActualizacion.slice(10)}`
+  if (new Date(fechaActualizacion).getTime() > Date.now())
+    return `${fechaHoyVe()}T00:00:00-04:00`
 
   return fechaActualizacion
 }
@@ -54,7 +62,7 @@ export default async function () {
     })
   }
 
-  const [errorEndpoints] = await tryToCatch(generarEndpoints, log)
+  const [errorEndpoints] = await tryToCatch(generarEndpoints)
 
   if (errorEndpoints) {
     logError(log, errorEndpoints, {
@@ -178,33 +186,75 @@ async function guardarEnDb({ dolarBcv, dolaresYadio, euroBcv, euroYadio }, log) 
   }
 }
 
-async function generarEndpoints(log) {
+/**
+ * Tasa vigente hoy (VET): última fila con fecha valor <= hoy.
+ * Mantiene el contrato de #68 para `/oficial`.
+ *
+ * @param {object} db
+ * @param {string} moneda
+ * @param {string} fuente
+ * @returns {object|null}
+ */
+export function obtenerCotizacionVigente(db, moneda, fuente) {
+  const fila = db
+    .prepare(`SELECT * FROM cotizaciones
+     WHERE moneda = ? AND fuente = ? AND date(fechaActualizacion) <= ?
+     ORDER BY fechaActualizacion DESC
+     LIMIT 1`)
+    .get(moneda, fuente, fechaHoyVe())
+
+  if (!fila)
+    return null
+
+  return {
+    ...fila,
+    fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion),
+  }
+}
+
+/**
+ * Última cotización publicada por la fuente, aunque la fecha valor sea futura.
+ * Para el BCV alimenta `/oficial/ultimo` (#88) sin alterar `/oficial`.
+ *
+ * @param {object} db
+ * @param {string} moneda
+ * @param {string} fuente
+ * @returns {object|null}
+ */
+export function obtenerCotizacionUltima(db, moneda, fuente) {
+  const fila = db
+    .prepare(`SELECT * FROM cotizaciones
+     WHERE moneda = ? AND fuente = ?
+     ORDER BY fechaActualizacion DESC
+     LIMIT 1`)
+    .get(moneda, fuente)
+
+  if (!fila)
+    return null
+
+  return { ...fila }
+}
+
+async function generarEndpoints() {
   const db = abrirBD(RUTA_DB)
-  const hoy = fechaHoyVe()
 
-  function obtenerActual(moneda, fuente) {
-    return db
-      .prepare(`SELECT * FROM cotizaciones
-       WHERE moneda = ? AND fuente = ? AND date(fechaActualizacion) <= ?
-       ORDER BY fechaActualizacion DESC
-       LIMIT 1`)
-      .get(moneda, fuente, hoy)
-  }
-
-  function filaAEndpoint(fila) {
-    if (!fila)
-      return null
-
-    return {
-      ...fila,
-      fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion),
-    }
-  }
-
-  const usdOficial = filaAEndpoint(obtenerActual('USD', 'oficial'))
-  const usdParalelo = filaAEndpoint(obtenerActual('USD', 'paralelo'))
-  const eurOficial = filaAEndpoint(obtenerActual('EUR', 'oficial'))
-  const eurParalelo = filaAEndpoint(obtenerActual('EUR', 'paralelo'))
+  const usdOficial = obtenerCotizacionVigente(db, 'USD', 'oficial')
+  const usdOficialUltimo = obtenerCotizacionUltima(db, 'USD', 'oficial')
+  // Paralelo es captura en vivo (Yadio), no fecha valor BCV: usar la última fila.
+  const usdParalelo = (() => {
+    const fila = obtenerCotizacionUltima(db, 'USD', 'paralelo')
+    return fila
+      ? { ...fila, fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion) }
+      : null
+  })()
+  const eurOficial = obtenerCotizacionVigente(db, 'EUR', 'oficial')
+  const eurOficialUltimo = obtenerCotizacionUltima(db, 'EUR', 'oficial')
+  const eurParalelo = (() => {
+    const fila = obtenerCotizacionUltima(db, 'EUR', 'paralelo')
+    return fila
+      ? { ...fila, fechaActualizacion: clampearFechaHoy(fila.fechaActualizacion) }
+      : null
+  })()
 
   const orden = ['oficial', 'paralelo']
 
@@ -213,6 +263,8 @@ async function generarEndpoints(log) {
     .sort((a, b) => orden.indexOf(a.fuente) - orden.indexOf(b.fuente))
 
   dolares.forEach(d => escribirRutaRegion('ve', `/dolares/${d.fuente}`, d))
+  if (usdOficialUltimo)
+    escribirRutaRegion('ve', '/dolares/oficial/ultimo', usdOficialUltimo)
   escribirRutaRegion('ve', '/dolares', dolares)
 
   const cotizaciones = [usdOficial, eurOficial].filter(Boolean)
@@ -223,6 +275,8 @@ async function generarEndpoints(log) {
     .sort((a, b) => orden.indexOf(a.fuente) - orden.indexOf(b.fuente))
 
   euros.forEach(e => escribirRutaRegion('ve', `/euros/${e.fuente}`, e))
+  if (eurOficialUltimo)
+    escribirRutaRegion('ve', '/euros/oficial/ultimo', eurOficialUltimo)
   escribirRutaRegion('ve', '/euros', euros)
 
   const rutas = [{
