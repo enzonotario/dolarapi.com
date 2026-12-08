@@ -24,8 +24,7 @@ ${operationToMarkdown(openapi, operationId, options)}
 `
     : ''
 
-  // Render description via OAMarkdown so operationLink badges work
-  // (https://vitepress-openapi.vercel.app/customizations/operation-links.html).
+  // OAMarkdown so operationLink badges work; move DataSources to #after-description after vitepress-openapi#379.
   const markdown = `<OAOperation :spec="spec" operationId="${operationId}" :hide-branding="${hideBranding}">
 
 <template #description="description">
