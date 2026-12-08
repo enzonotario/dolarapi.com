@@ -1,7 +1,7 @@
 ---
 aside: false
 outline: false
-title: Dólar Oficial (último)
+title: Dólar Oficial (último publicado)
 head:
   - [
     'meta',
@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea futura. La tasa vigente del día está en `/v1/dolares/oficial`.
+Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -69,7 +69,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #footer>
 
-
+<!--@include: ./parts/get-dolar-oficial-ultimo-footer.md -->
 
 </template>
 
@@ -77,11 +77,11 @@ const spec = setRegionForSidebar('ve')
 
 <llm-only>
 
-## GET /v1/dolares/oficial
+## GET /v1/dolares/oficial/ultimo
 
-Dólar Oficial
+Dólar Oficial (último publicado)
 
-Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea futura. La tasa vigente del día está en `/v1/dolares/oficial`.
+Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.
 
 ### Servers
 
@@ -90,7 +90,10 @@ Dólar Oficial
 
 ### Responses
 
-- `200` — Devuelve la cotización del Dólar Oficial
+- `200` — Devuelve la última cotización publicada del Dólar Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

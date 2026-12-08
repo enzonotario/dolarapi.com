@@ -91,6 +91,9 @@ Devuelve las distintas cotizaciones del Dólar en Venezuela
 ### Responses
 
 - `200` — Devuelve todas las cotizaciones
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

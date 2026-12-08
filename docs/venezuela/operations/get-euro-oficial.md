@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Cotización del Euro oficial (BCV) en Venezuela
+Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ Cotización del Euro oficial (BCV) en Venezuela
 
 Euro Oficial
 
-Cotización del Euro oficial (BCV) en Venezuela
+Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.
 
 ### Servers
 
@@ -90,7 +90,10 @@ Cotización del Euro oficial (BCV) en Venezuela
 
 ### Responses
 
-- `200` — Devuelve la cotización del Euro oficial
+- `200` — Devuelve la cotización vigente del Euro Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

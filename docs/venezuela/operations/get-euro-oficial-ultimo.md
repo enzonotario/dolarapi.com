@@ -1,7 +1,7 @@
 ---
 aside: false
 outline: false
-title: Euro Oficial (último)
+title: Euro Oficial (último publicado)
 head:
   - [
     'meta',
@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea futura. La tasa vigente del día está en `/v1/euros/oficial`.
+Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -69,7 +69,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #footer>
 
-
+<!--@include: ./parts/get-euro-oficial-ultimo-footer.md -->
 
 </template>
 
@@ -79,9 +79,9 @@ const spec = setRegionForSidebar('ve')
 
 ## GET /v1/euros/oficial/ultimo
 
-Euro Oficial (último)
+Euro Oficial (último publicado)
 
-Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea futura. La tasa vigente del día está en `/v1/euros/oficial`.
+Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.
 
 ### Servers
 
@@ -90,7 +90,10 @@ Euro Oficial (último)
 
 ### Responses
 
-- `200` — Devuelve la cotización del Euro oficial
+- `200` — Devuelve la última cotización publicada del Euro Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

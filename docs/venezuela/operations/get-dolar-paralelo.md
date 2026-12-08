@@ -91,6 +91,9 @@ Cotización del Dólar Paralelo en Venezuela
 ### Responses
 
 - `200` — Devuelve la cotización del Dólar Paralelo
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

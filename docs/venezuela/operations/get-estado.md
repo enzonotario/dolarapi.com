@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-
+Estado de la API
 
 </template>
 
@@ -79,6 +79,8 @@ const spec = setRegionForSidebar('ve')
 
 Estado de la API
 
+Estado de la API
+
 ### Servers
 
 - https://ve.dolarapi.com — Producción
@@ -87,6 +89,9 @@ Estado de la API
 ### Responses
 
 - `200` — Devuelve el estado de la API
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

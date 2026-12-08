@@ -91,6 +91,9 @@ Devuelve el último valor de cada día del Euro Oficial
 ### Responses
 
 - `200` — Array de cotizaciones históricas
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

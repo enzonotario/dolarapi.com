@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Cotización del Dólar Oficial en Venezuela
+Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ Cotización del Dólar Oficial en Venezuela
 
 Dólar Oficial
 
-Cotización del Dólar Oficial en Venezuela
+Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.
 
 ### Servers
 
@@ -90,7 +90,10 @@ Cotización del Dólar Oficial en Venezuela
 
 ### Responses
 
-- `200` — Devuelve la cotización del Dólar Oficial
+- `200` — Devuelve la cotización vigente del Dólar Oficial
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

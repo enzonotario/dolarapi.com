@@ -143,10 +143,10 @@
         "tags": [
           "Cotización actual Dólares"
         ],
-        "description": "Cotización del Dólar Oficial en Venezuela",
+        "description": "Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.",
         "responses": {
           "200": {
-            "description": "Devuelve la cotización del Dólar Oficial",
+            "description": "Devuelve la cotización vigente del Dólar Oficial",
             "content": {
               "application/json": {
                 "schema": {
@@ -156,9 +156,13 @@
                   },
                   "x-examples": {
                     "Example 1": {
-                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
-                      "compra": 123.99,
-                      "venta": 132.99
+                      "moneda": "USD",
+                      "fuente": "oficial",
+                      "nombre": "Dólar",
+                      "compra": null,
+                      "venta": null,
+                      "promedio": 936.9604,
+                      "fechaActualizacion": "2026-12-08T00:00:00-04:00"
                     }
                   },
                   "properties": {
@@ -189,6 +193,10 @@
                       "type": "string",
                       "description": "Momento de la última actualización conocida (ISO-8601).",
                       "format": "date-time"
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda (USD o EUR)."
                     }
                   },
                   "required": [
@@ -197,7 +205,16 @@
                     "nombre",
                     "fechaActualizacion"
                   ],
-                  "title": "Cotizacion"
+                  "title": "Cotizacion",
+                  "example": {
+                    "moneda": "USD",
+                    "fuente": "oficial",
+                    "nombre": "Dólar",
+                    "compra": null,
+                    "venta": null,
+                    "promedio": 936.9604,
+                    "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                  }
                 }
               }
             },
@@ -251,7 +268,7 @@
         "tags": [
           "Cotización actual Dólares"
         ],
-        "description": "Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usar /v1/dolares/oficial.",
+        "description": "Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.",
         "responses": {
           "200": {
             "description": "Devuelve la última cotización publicada del Dólar Oficial",
@@ -264,9 +281,13 @@
                   },
                   "x-examples": {
                     "Example 1": {
-                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
-                      "compra": 123.99,
-                      "venta": 132.99
+                      "moneda": "USD",
+                      "fuente": "oficial",
+                      "nombre": "Dólar",
+                      "compra": null,
+                      "venta": null,
+                      "promedio": 936.9604,
+                      "fechaActualizacion": "2026-12-08T00:00:00-04:00"
                     }
                   },
                   "properties": {
@@ -297,6 +318,10 @@
                       "type": "string",
                       "description": "Momento de la última actualización conocida (ISO-8601).",
                       "format": "date-time"
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda (USD o EUR)."
                     }
                   },
                   "required": [
@@ -305,7 +330,16 @@
                     "nombre",
                     "fechaActualizacion"
                   ],
-                  "title": "Cotizacion"
+                  "title": "Cotizacion",
+                  "example": {
+                    "moneda": "USD",
+                    "fuente": "oficial",
+                    "nombre": "Dólar",
+                    "compra": null,
+                    "venta": null,
+                    "promedio": 936.9604,
+                    "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                  }
                 }
               }
             },
@@ -676,10 +710,10 @@
         "tags": [
           "Cotización actual Euros"
         ],
-        "description": "Cotización del Euro oficial (BCV) en Venezuela",
+        "description": "Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.",
         "responses": {
           "200": {
-            "description": "Devuelve la cotización del Euro oficial",
+            "description": "Devuelve la cotización vigente del Euro Oficial",
             "content": {
               "application/json": {
                 "schema": {
@@ -724,7 +758,27 @@
                     "nombre",
                     "fechaActualizacion"
                   ],
-                  "title": "CotizacionMoneda"
+                  "title": "CotizacionMoneda",
+                  "x-examples": {
+                    "Example 1": {
+                      "moneda": "EUR",
+                      "fuente": "oficial",
+                      "nombre": "Euro",
+                      "compra": null,
+                      "venta": null,
+                      "promedio": 1017.39845034,
+                      "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                    }
+                  },
+                  "example": {
+                    "moneda": "EUR",
+                    "fuente": "oficial",
+                    "nombre": "Euro",
+                    "compra": null,
+                    "venta": null,
+                    "promedio": 1017.39845034,
+                    "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                  }
                 }
               }
             }
@@ -777,7 +831,7 @@
         "tags": [
           "Cotización actual Euros"
         ],
-        "description": "Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usar /v1/euros/oficial.",
+        "description": "Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.",
         "responses": {
           "200": {
             "description": "Devuelve la última cotización publicada del Euro Oficial",
@@ -825,7 +879,27 @@
                     "nombre",
                     "fechaActualizacion"
                   ],
-                  "title": "CotizacionMoneda"
+                  "title": "CotizacionMoneda",
+                  "x-examples": {
+                    "Example 1": {
+                      "moneda": "EUR",
+                      "fuente": "oficial",
+                      "nombre": "Euro",
+                      "compra": null,
+                      "venta": null,
+                      "promedio": 1017.39845034,
+                      "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                    }
+                  },
+                  "example": {
+                    "moneda": "EUR",
+                    "fuente": "oficial",
+                    "nombre": "Euro",
+                    "compra": null,
+                    "venta": null,
+                    "promedio": 1017.39845034,
+                    "fechaActualizacion": "2026-12-08T00:00:00-04:00"
+                  }
                 }
               }
             }

@@ -69,10 +69,12 @@ export const fuentesPorRegion = {
   ve: {
     'get-dolares': [fuentesComunes.bcv, fuentesComunes.yadio],
     'get-dolar-oficial': [fuentesComunes.bcv],
+    'get-dolar-oficial-ultimo': [fuentesComunes.bcv],
     'get-dolar-paralelo': [fuentesComunes.yadio],
     'get-cotizaciones': [fuentesComunes.bcv],
     'get-euros': [fuentesComunes.bcv, fuentesComunes.yadio],
     'get-euro-oficial': [fuentesComunes.bcv],
+    'get-euro-oficial-ultimo': [fuentesComunes.bcv],
     'get-euro-paralelo': [fuentesComunes.yadio],
     'get-historicos-dolares': [fuentesComunes.bcv, fuentesComunes.yadio],
     'get-historicos-dolar-oficial': [fuentesComunes.bcv],

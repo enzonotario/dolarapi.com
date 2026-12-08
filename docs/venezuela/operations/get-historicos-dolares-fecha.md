@@ -95,6 +95,9 @@ Devuelve las cotizaciones del Dólar oficial y paralelo para una fecha específi
 ### Responses
 
 - `200` — Array de cotizaciones históricas para la fecha indicada
+- `404` — Resource not found (unknown path or casa/moneda).
+- `405` — Method not allowed. The static API only supports GET (and HEAD).
+- `500` — Unexpected server or CDN failure.
 
 ### OpenAPI
 

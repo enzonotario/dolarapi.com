@@ -90,6 +90,11 @@ https://ve.dolarapi.com
 
 La fuente de verdad de paths y schemas es el OpenAPI. Las páginas Markdown son ayuda humana + resumen LLM.
 
+Tasas BCV oficiales:
+
+- Vigente del día: `GET /v1/dolares/oficial` y `GET /v1/euros/oficial`
+- Última publicada (puede tener fecha valor futura): `GET /v1/dolares/oficial/ultimo` y `GET /v1/euros/oficial/ultimo`
+
 </llm-only>
 
 
