@@ -2,64 +2,64 @@
   {
     "moneda": "USD",
     "nombre": "Dólar",
-    "compra": 40.25,
-    "venta": 42.45,
-    "fechaActualizacion": "2026-12-08T19:06:27.834Z"
+    "compra": 40.2,
+    "venta": 42.6,
+    "fechaActualizacion": "2026-12-08T20:06:53.663Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
-    "compra": 42.85,
-    "venta": 47.26,
-    "fechaActualizacion": "2026-12-08T19:06:27.835Z"
+    "compra": 42.79,
+    "venta": 47.42,
+    "fechaActualizacion": "2026-12-08T20:06:53.663Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
     "compra": 0.02,
     "venta": 0.2,
-    "fechaActualizacion": "2026-12-08T19:06:27.835Z"
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real",
-    "compra": 6.55,
-    "venta": 8.25,
-    "fechaActualizacion": "2026-12-08T19:06:27.835Z"
+    "compra": 6.6,
+    "venta": 8.3,
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "GBP",
     "nombre": "Libra Esterlina",
-    "compra": 51.08,
-    "venta": 57.31,
-    "fechaActualizacion": "2026-12-08T19:06:27.836Z"
+    "compra": 51.07,
+    "venta": 57.56,
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "CHF",
     "nombre": "Franco Suizo",
-    "compra": 46.24,
-    "venta": 50.57,
-    "fechaActualizacion": "2026-12-08T19:06:27.836Z"
+    "compra": 46.14,
+    "venta": 50.69,
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "PYG",
     "nombre": "Guaraní",
-    "compra": 0.00621,
-    "venta": 0.00688,
-    "fechaActualizacion": "2026-12-08T19:06:27.836Z"
+    "compra": 0.00619,
+    "venta": 0.00692,
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "UI",
     "nombre": "Unidad Indexada",
     "compra": null,
     "venta": 6.7311,
-    "fechaActualizacion": "2026-12-08T19:06:27.836Z"
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   },
   {
     "moneda": "XAU",
     "nombre": "Onza Troy De Oro",
-    "compra": 151238.9725,
-    "venta": 161108.787,
-    "fechaActualizacion": "2026-12-08T19:06:27.836Z"
+    "compra": 151051.098,
+    "venta": 161928.138,
+    "fechaActualizacion": "2026-12-08T20:06:53.664Z"
   }
 ]
