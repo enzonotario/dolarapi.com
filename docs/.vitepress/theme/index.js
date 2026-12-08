@@ -7,6 +7,7 @@ import DataSources from './components/DataSources.vue'
 import IndexDemo from './components/IndexDemo.vue'
 import MarkdownLink from './components/MarkdownLink.vue'
 import SponsorsAvatars from './components/sponsors/SponsorsAvatars.vue'
+import { useRegion } from './composables/useRegion.js'
 import CustomLayout from './CustomLayout.vue'
 
 import 'vitepress-openapi/dist/style.css'
@@ -22,6 +23,19 @@ export default {
       },
       path: {
         showBaseURL: true,
+      },
+      // https://vitepress-openapi.vercel.app/customizations/operation-links.html
+      markdown: {
+        operationLink: {
+          linkPrefix: '/operations/',
+          transformHref: (href) => {
+            const { currentRegion } = useRegion()
+            const regionPrefix = currentRegion.value?.prefix || ''
+            if (!href.startsWith('/operations/'))
+              return href
+            return `${regionPrefix}${href}`
+          },
+        },
       },
     })
 

@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.
+Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-dolar-oficial).
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ const spec = setRegionForSidebar('ve')
 
 Dólar Oficial (último publicado)
 
-Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.
+Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-dolar-oficial).
 
 ### Servers
 

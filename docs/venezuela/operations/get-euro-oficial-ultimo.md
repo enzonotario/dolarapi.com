@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.
+Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-euro-oficial).
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ const spec = setRegionForSidebar('ve')
 
 Euro Oficial (último publicado)
 
-Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.
+Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-euro-oficial).
 
 ### Servers
 

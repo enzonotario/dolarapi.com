@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.
+Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-euro-oficial-ultimo).
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor 
 
 Euro Oficial
 
-Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.
+Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-euro-oficial-ultimo).
 
 ### Servers
 

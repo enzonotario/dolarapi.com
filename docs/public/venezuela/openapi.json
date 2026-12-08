@@ -143,7 +143,7 @@
         "tags": [
           "Cotización actual Dólares"
         ],
-        "description": "Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.",
+        "description": "Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-dolar-oficial-ultimo).",
         "responses": {
           "200": {
             "description": "Devuelve la cotización vigente del Dólar Oficial",
@@ -268,7 +268,7 @@
         "tags": [
           "Cotización actual Dólares"
         ],
-        "description": "Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/dolares/oficial`.",
+        "description": "Última cotización del Dólar Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-dolar-oficial).",
         "responses": {
           "200": {
             "description": "Devuelve la última cotización publicada del Dólar Oficial",
@@ -710,7 +710,7 @@
         "tags": [
           "Cotización actual Euros"
         ],
-        "description": "Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/euros/oficial/ultimo`.",
+        "description": "Cotización del Euro Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-euro-oficial-ultimo).",
         "responses": {
           "200": {
             "description": "Devuelve la cotización vigente del Euro Oficial",
@@ -831,7 +831,7 @@
         "tags": [
           "Cotización actual Euros"
         ],
-        "description": "Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá `/v1/euros/oficial`.",
+        "description": "Última cotización del Euro Oficial publicada por el BCV, aunque su fecha valor sea de un día hábil futuro. Para la tasa vigente del día usá [](/operations/get-euro-oficial).",
         "responses": {
           "200": {
             "description": "Devuelve la última cotización publicada del Euro Oficial",

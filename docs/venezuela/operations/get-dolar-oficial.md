@@ -61,7 +61,7 @@ const spec = setRegionForSidebar('ve')
 
 <template #description="description">
 
-Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.
+Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-dolar-oficial-ultimo).
 
 <DataSources :sources="description.operation['x-data-source']" />
 
@@ -81,7 +81,7 @@ Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valo
 
 Dólar Oficial
 
-Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá `/v1/dolares/oficial/ultimo`.
+Cotización del Dólar Oficial vigente en Venezuela (última fila con fecha valor `<= hoy` en VET). Si el BCV ya publicó la tasa del próximo día hábil, usá [](/operations/get-dolar-oficial-ultimo).
 
 ### Servers
 

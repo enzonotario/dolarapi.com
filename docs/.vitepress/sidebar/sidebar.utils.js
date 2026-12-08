@@ -1,10 +1,15 @@
-import { useTheme } from 'vitepress-openapi/client'
+import { useOpenapi, useTheme } from 'vitepress-openapi/client'
 import { useRegion } from '../theme/composables/useRegion.js'
 
 const region = useRegion()
 
 export function setRegionForSidebar(regionCode) {
   region.setCurrentRegion(regionCode)
+
+  const spec = region.currentRegion.value.spec
+
+  // Spec global para que operationLink resuelva operationIds de esta región.
+  useOpenapi({ spec })
 
   useTheme({
     i18n: {
@@ -16,7 +21,7 @@ export function setRegionForSidebar(regionCode) {
     },
   })
 
-  return region.currentRegion.value.spec
+  return spec
 }
 
 export function addRegionPrefixToSidebarItems(prefix, items) {
