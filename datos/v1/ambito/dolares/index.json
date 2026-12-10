@@ -3,10 +3,10 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1596.36,
-    "venta": 1647.32,
-    "fechaActualizacion": "2026-12-10T10:16:00.000Z",
-    "variacion": 0
+    "compra": 1599.33,
+    "venta": 1653.67,
+    "fechaActualizacion": "2026-12-10T12:23:00.000Z",
+    "variacion": 0.39
   },
   {
     "moneda": "USD",
@@ -14,26 +14,26 @@
     "nombre": "Blue",
     "compra": 1655,
     "venta": 1675,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z",
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z",
     "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1658.18,
-    "venta": 1658.18,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z",
-    "variacion": 0
+    "compra": 1659.27,
+    "venta": 1659.27,
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z",
+    "variacion": 0.1
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1759.27,
-    "venta": 1759.27,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z",
-    "variacion": 1.3
+    "compra": 1761.41,
+    "venta": 1761.41,
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z",
+    "variacion": 1.4
   },
   {
     "moneda": "USD",
@@ -48,10 +48,10 @@
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1750.87,
-    "venta": 1750.87,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z",
-    "variacion": -0.07
+    "compra": 1751.68,
+    "venta": 1751.68,
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z",
+    "variacion": 0.04
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1605,
     "venta": 2151.5,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z",
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z",
     "variacion": 0.3
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1605,
     "venta": 1655,
     "variacion": 0.3,
-    "fechaActualizacion": "2026-12-10T12:05:00.000Z"
+    "fechaActualizacion": "2026-12-10T13:05:00.000Z"
   }
 ]
