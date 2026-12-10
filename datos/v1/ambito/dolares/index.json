@@ -3,9 +3,9 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1599.33,
-    "venta": 1653.67,
-    "fechaActualizacion": "2026-12-10T12:23:00.000Z",
+    "compra": 1599.32,
+    "venta": 1653.72,
+    "fechaActualizacion": "2026-12-10T14:29:00.000Z",
     "variacion": 0.39
   },
   {
@@ -14,26 +14,26 @@
     "nombre": "Blue",
     "compra": 1655,
     "venta": 1675,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z",
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z",
     "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1658.88,
-    "venta": 1658.88,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z",
-    "variacion": 0.1
+    "compra": 1658.37,
+    "venta": 1658.37,
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1757.99,
-    "venta": 1757.99,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z",
-    "variacion": 1.2
+    "compra": 1760.18,
+    "venta": 1760.18,
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z",
+    "variacion": 1.3
   },
   {
     "moneda": "USD",
@@ -48,10 +48,10 @@
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1751.87,
-    "venta": 1751.87,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z",
-    "variacion": 0.03
+    "compra": 1754.58,
+    "venta": 1754.58,
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z",
+    "variacion": 0.04
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1605,
     "venta": 2151.5,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z",
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z",
     "variacion": 0.3
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1605,
     "venta": 1655,
     "variacion": 0.3,
-    "fechaActualizacion": "2026-12-10T14:05:00.000Z"
+    "fechaActualizacion": "2026-12-10T15:05:00.000Z"
   }
 ]
