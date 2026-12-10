@@ -3,16 +3,16 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 12.08,
-    "venta": 12.08,
-    "fechaActualizacion": "2026-12-09T00:00:00.000Z"
+    "compra": 12.05,
+    "venta": 12.05,
+    "fechaActualizacion": "2026-12-10T00:00:00.000Z"
   },
   {
     "moneda": "USD",
     "casa": "binance",
     "nombre": "Binance",
-    "compra": 11.94,
+    "compra": 11.95,
     "venta": 11.99,
-    "fechaActualizacion": "2026-12-10T02:55:29.863Z"
+    "fechaActualizacion": "2026-12-10T12:07:08.893Z"
   }
 ]
