@@ -189,9 +189,10 @@ function enrichOperation(spec, op) {
     }
   }
 
-  for (const [code, body] of Object.entries(ERROR_RESPONSES)) {
-    if (!responses[code])
-      responses[code] = deepClone(body)
+  // Solo documentamos 200; no inyectamos ni conservamos respuestas de error.
+  for (const code of Object.keys(responses)) {
+    if (code !== '200')
+      delete responses[code]
   }
 
   const parameters = (op.parameters || []).map((param) => {
