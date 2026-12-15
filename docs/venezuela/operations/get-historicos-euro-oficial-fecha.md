@@ -14,7 +14,7 @@ head:
     'meta',
     {
       name: 'keywords',
-      content: 'chile, dolar, euro, peso argentino, real, peso uruguayo, dolar api, dolar api chile',
+      content: 'venezuela, dolar, euro, peso argentino, real, peso uruguayo, dolar api, dolar api venezuela',
     },
   ]
   - [
