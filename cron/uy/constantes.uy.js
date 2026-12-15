@@ -3,6 +3,10 @@ export const monedas = [{
   nombre: 'Dólar',
   simbolo: '$',
 }, {
+  codigo: 'USD-EBROU',
+  nombre: 'Dólar eBROU',
+  simbolo: '$',
+}, {
   codigo: 'EUR',
   nombre: 'Euro',
   simbolo: '€',
