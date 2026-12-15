@@ -164,6 +164,71 @@
         ]
       }
     },
+    "/v1/cotizaciones/usd-ebrou": {
+      "get": {
+        "summary": "Dólar eBROU",
+        "tags": [
+          "Cotización actual"
+        ],
+        "description": "Cotización preferencial del dólar estadounidense en pesos uruguayos para operaciones por eBROU, la banca en línea del BROU",
+        "responses": {
+          "200": {
+            "description": "Devuelve la cotización del Dólar eBROU",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "x-examples": {
+                    "Example 1": {
+                      "fechaActualizacion": "2021-01-01T00:00:00.000Z",
+                      "compra": 123.99,
+                      "venta": 132.99
+                    }
+                  },
+                  "properties": {
+                    "compra": {
+                      "type": "number",
+                      "description": "Precio de compra (puede ser null si la fuente no lo publica).",
+                      "nullable": true
+                    },
+                    "venta": {
+                      "type": "number",
+                      "description": "Precio de venta.",
+                      "nullable": true
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Nombre legible de la cotización."
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "description": "Código de moneda cotizada (ISO-like, ej. USD, EUR)."
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "description": "Momento de la última actualización conocida (ISO-8601).",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "venta",
+                    "nombre",
+                    "moneda",
+                    "fechaActualizacion"
+                  ],
+                  "title": "Cotizacion"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "operationId": "get-usd-ebrou-uyu",
+        "x-data-source": [
+          "[BROU](https://www.brou.com.uy/web/guest/cotizaciones)"
+        ]
+      }
+    },
     "/v1/cotizaciones/eur": {
       "get": {
         "summary": "Euro",
