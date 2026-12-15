@@ -5,7 +5,7 @@
     "nombre": "Oficial",
     "compra": 1597.76,
     "venta": 1654.51,
-    "fechaActualizacion": "2026-12-14T18:10:00.000Z",
+    "fechaActualizacion": "2026-12-15T10:02:00.000Z",
     "variacion": 0
   },
   {
@@ -14,8 +14,8 @@
     "nombre": "Blue",
     "compra": 1680,
     "venta": 1700,
-    "fechaActualizacion": "2026-12-14T18:55:00.000Z",
-    "variacion": 1.19
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -23,8 +23,8 @@
     "nombre": "Bolsa",
     "compra": 1665.94,
     "venta": 1665.94,
-    "fechaActualizacion": "2026-12-14T19:55:00.000Z",
-    "variacion": 0.5
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -32,8 +32,8 @@
     "nombre": "Contado con liquidación",
     "compra": 1779.21,
     "venta": 1779.21,
-    "fechaActualizacion": "2026-12-14T19:55:00.000Z",
-    "variacion": 1.54
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -41,17 +41,17 @@
     "nombre": "Mayorista",
     "compra": 1620,
     "venta": 1629,
-    "fechaActualizacion": "2026-12-14T16:27:00.000Z",
+    "fechaActualizacion": "2026-12-15T10:02:00.000Z",
     "variacion": 0
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1760.18,
-    "venta": 1760.18,
-    "fechaActualizacion": "2026-12-15T09:05:00.000Z",
-    "variacion": 0.18
+    "compra": 1756.01,
+    "venta": 1756.01,
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z",
+    "variacion": 0
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1605,
     "venta": 2151.5,
-    "fechaActualizacion": "2026-12-14T18:55:00.000Z",
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z",
     "variacion": 0
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1605,
     "venta": 1655,
     "variacion": 0,
-    "fechaActualizacion": "2026-12-14T18:55:00.000Z"
+    "fechaActualizacion": "2026-12-15T10:05:00.000Z"
   }
 ]
