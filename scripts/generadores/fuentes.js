@@ -128,6 +128,7 @@ export const fuentesPorRegion = {
   uy: {
     'get-cotizaciones': [fuentesComunes.brou],
     'get-usd-uyu': [fuentesComunes.brou],
+    'get-usd-ebrou-uyu': [fuentesComunes.brou],
     'get-eur-uyu': [fuentesComunes.brou],
     'get-ars-uyu': [fuentesComunes.brou],
     'get-brl-uyu': [fuentesComunes.brou],
