@@ -20,7 +20,7 @@ head:
     'meta',
     {
       name: 'keywords',
-      content: 'chile, dolar, euro, peso argentino, real, peso uruguayo, dolar api, dolar api chile',
+      content: 'uruguay, dolar, euro, peso argentino, real, peso uruguayo, dolar api, dolar api uruguay',
     },
   ]
   - [
