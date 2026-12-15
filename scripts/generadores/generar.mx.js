@@ -36,7 +36,7 @@ head:
     'meta',
     {
       name: 'description',
-      content: 'API de cotizaciones de monedas extranjeras en Mexico',
+      content: 'API de cotizaciones de monedas extranjeras en México',
     },
   ]
   - [
@@ -57,14 +57,14 @@ head:
     'meta',
     {
       property: 'og:title',
-      content: 'API para obtener el precio del Dólar en Chile',
+      content: 'API para obtener el precio del Dólar en México',
     },
   ]
   - [
     'meta',
     {
       property: 'og:description',
-      content: 'API de cotizaciones de monedas extranjeras en Chile',
+      content: 'API de cotizaciones de monedas extranjeras en México',
     },
   ]
   - ['meta', { property: 'og:url', content: 'https://dolarapi.com' }]
@@ -72,8 +72,8 @@ head:
   - ['meta', { property: 'og:type', content: 'website' }]
   - ['meta', { property: 'og:locale', content: 'es_AR' }]
   - ['meta', { property: 'twitter:card', content: 'summary_large_image' }]
-  - ['meta', { property: 'twitter:description', content: 'API de cotizaciones de monedas extranjeras en Chile' }]
-  - ['meta', { property: 'twitter:title', content: 'API para obtener el precio del Dólar en Chile' }]
+  - ['meta', { property: 'twitter:description', content: 'API de cotizaciones de monedas extranjeras en México' }]
+  - ['meta', { property: 'twitter:title', content: 'API para obtener el precio del Dólar en México' }]
   - ['meta', { property: 'twitter:site', content: '@dolarapi' }]
   - ['meta', { property: 'twitter:creator', content: '@enzonotario_' }]
   - ['meta', { property: 'twitter:image', content: 'https://dolarapi.com/docs/assets/og.png' }]
