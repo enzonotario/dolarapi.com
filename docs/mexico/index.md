@@ -1,5 +1,5 @@
 ---
-title: 'API para obtener el precio del Dólar en Mexico'
+title: 'API para obtener el precio del Dólar en México'
 description: 'API para Dólar, Euro, Peso Argentino, Real, Peso Mexicano'
 aside: false
 outline: false
@@ -13,14 +13,14 @@ head:
     'meta',
     {
       name: 'description',
-      content: 'API de cotizaciones de monedas extranjeras en Mexico',
+      content: 'API de cotizaciones de monedas extranjeras en México',
     },
   ]
   - [
     'meta',
     {
       name: 'keywords',
-      content: 'chile, dolar, euro, peso argentino, real, peso mexicano, dolar api, dolar api chile',
+      content: 'mexico, dolar, euro, peso argentino, real, peso mexicano, dolar api, dolar api mexico',
     },
   ]
   - [
@@ -34,14 +34,14 @@ head:
     'meta',
     {
       property: 'og:title',
-      content: 'API para obtener el precio del Dólar en Mexico',
+      content: 'API para obtener el precio del Dólar en México',
     },
   ]
   - [
     'meta',
     {
       property: 'og:description',
-      content: 'API de cotizaciones de monedas extranjeras en Mexico',
+      content: 'API de cotizaciones de monedas extranjeras en México',
     },
   ]
   - ['meta', { property: 'og:url', content: 'https://dolarapi.com' }]
@@ -49,8 +49,8 @@ head:
   - ['meta', { property: 'og:type', content: 'website' }]
   - ['meta', { property: 'og:locale', content: 'es_AR' }]
   - ['meta', { property: 'twitter:card', content: 'summary_large_image' }]
-  - ['meta', { property: 'twitter:description', content: 'API de cotizaciones de monedas extranjeras en Mexico' }]
-  - ['meta', { property: 'twitter:title', content: 'API para obtener el precio del Dólar en Mexico' }]
+  - ['meta', { property: 'twitter:description', content: 'API de cotizaciones de monedas extranjeras en México' }]
+  - ['meta', { property: 'twitter:title', content: 'API para obtener el precio del Dólar en México' }]
   - ['meta', { property: 'twitter:site', content: '@dolarapi' }]
   - ['meta', { property: 'twitter:creator', content: '@enzonotario_' }]
   - ['meta', { property: 'twitter:image', content: 'https://dolarapi.com/docs/assets/og.png' }]
@@ -60,9 +60,9 @@ head:
 <script setup>
 </script>
 
-# DolarApi.com <small class="ml-2 text-sm">Región <span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-800 dark:!text-indigo-50 px-2 py-1 rounded-md">Mexico</span></small>
+# DolarApi.com <small class="ml-2 text-sm">Región <span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-800 dark:!text-indigo-50 px-2 py-1 rounded-md">México</span></small>
 
-API desarrollada en [EsJS](https://es.js.org?ref=dolarapi.com) que brinda información actualizada sobre las cotizaciones de monedas extranjeras en Mexico.
+API desarrollada en [EsJS](https://es.js.org?ref=dolarapi.com) que brinda información actualizada sobre las cotizaciones de monedas extranjeras en México.
 
 ¿Encontraste útil esta API? **¡Dejá tu ⭐ en [GitHub](https://github.com/enzonotario/dolarapi.com)!**
 
@@ -81,7 +81,7 @@ https://mx.dolarapi.com
 
 <llm-only>
 
-## Guía para agentes — Mexico
+## Guía para agentes — México
 
 - Base URL: `https://mx.dolarapi.com`
 - Endpoints: `https://mx.dolarapi.com/v1/*`
