@@ -83,7 +83,7 @@ const spec = setRegionForSidebar('mx')
 
 Cotizaciones
 
-Cotizaciones de las monedas más utilizadas en Mexico
+Cotizaciones de las monedas más utilizadas en México
 
 ### Servers
 
@@ -92,7 +92,7 @@ Cotizaciones de las monedas más utilizadas en Mexico
 
 ### Responses
 
-- `200` — Devuelve las cotizaciones de las monedas más utilizadas en Mexico
+- `200` — Devuelve las cotizaciones de las monedas más utilizadas en México
 - `404` — Resource not found (unknown path or casa/moneda).
 - `405` — Method not allowed. The static API only supports GET (and HEAD).
 - `500` — Unexpected server or CDN failure.
