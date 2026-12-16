@@ -5,7 +5,7 @@
     "nombre": "Dólar",
     "compra": 1595,
     "venta": 1645,
-    "fechaActualizacion": "2026-12-16T17:04:00.000Z"
+    "fechaActualizacion": "2026-12-16T17:55:00.000Z"
   },
   {
     "moneda": "EUR",
@@ -13,30 +13,30 @@
     "nombre": "Euro",
     "compra": 1714.5504,
     "venta": 1728.1858,
-    "fechaActualizacion": "2026-12-16T17:04:00.000Z"
+    "fechaActualizacion": "2026-12-16T17:55:00.000Z"
   },
   {
     "moneda": "BRL",
     "casa": "oficial",
     "nombre": "Real Brasileño",
-    "compra": 279.9582,
-    "venta": 280.1018,
-    "fechaActualizacion": "2026-12-16T17:05:00.000Z"
+    "compra": 280.5301,
+    "venta": 280.6743,
+    "fechaActualizacion": "2026-12-16T17:50:00.000Z"
   },
   {
     "moneda": "CLP",
     "casa": "oficial",
     "nombre": "Peso Chileno",
-    "compra": 1.5933,
-    "venta": 1.5933,
-    "fechaActualizacion": "2026-12-16T17:00:00.000Z"
+    "compra": 1.5937,
+    "venta": 1.5937,
+    "fechaActualizacion": "2026-12-16T17:50:00.000Z"
   },
   {
     "moneda": "UYU",
     "casa": "oficial",
     "nombre": "Peso Uruguayo",
-    "compra": 38.7869,
-    "venta": 38.7872,
-    "fechaActualizacion": "2026-12-16T17:04:00.000Z"
+    "compra": 38.7867,
+    "venta": 38.7869,
+    "fechaActualizacion": "2026-12-16T17:55:00.000Z"
   }
 ]
