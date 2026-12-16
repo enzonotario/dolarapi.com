@@ -3,10 +3,10 @@
     "moneda": "USD",
     "casa": "oficial",
     "nombre": "Oficial",
-    "compra": 1599.64,
-    "venta": 1653.98,
-    "fechaActualizacion": "2026-12-16T09:53:00.000Z",
-    "variacion": 0
+    "compra": 1595.69,
+    "venta": 1650.04,
+    "fechaActualizacion": "2026-12-16T11:50:00.000Z",
+    "variacion": -0.24
   },
   {
     "moneda": "USD",
@@ -14,44 +14,44 @@
     "nombre": "Blue",
     "compra": 1675,
     "venta": 1695,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z",
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z",
     "variacion": -0.59
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1659.49,
-    "venta": 1659.49,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z",
-    "variacion": -0.2
+    "compra": 1658,
+    "venta": 1658,
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z",
+    "variacion": -0.3
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1766.26,
-    "venta": 1766.26,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z",
-    "variacion": 0
+    "compra": 1757.13,
+    "venta": 1757.13,
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z",
+    "variacion": -0.5
   },
   {
     "moneda": "USD",
     "casa": "mayorista",
     "nombre": "Mayorista",
-    "compra": 1614,
-    "venta": 1623,
-    "fechaActualizacion": "2026-12-16T10:53:00.000Z",
-    "variacion": -0.12
+    "compra": 1613,
+    "venta": 1622,
+    "fechaActualizacion": "2026-12-16T11:50:00.000Z",
+    "variacion": -0.18
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1752.09,
-    "venta": 1752.09,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z",
-    "variacion": -0.03
+    "compra": 1756.01,
+    "venta": 1756.01,
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z",
+    "variacion": 0.22
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1600,
     "venta": 2145,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z",
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z",
     "variacion": 0
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1600,
     "venta": 1650,
     "variacion": 0,
-    "fechaActualizacion": "2026-12-16T11:05:00.000Z"
+    "fechaActualizacion": "2026-12-16T12:05:00.000Z"
   }
 ]
