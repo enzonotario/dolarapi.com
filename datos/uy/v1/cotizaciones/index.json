@@ -2,71 +2,71 @@
   {
     "moneda": "USD",
     "nombre": "Dólar",
-    "compra": 40.5,
-    "venta": 42.9,
-    "fechaActualizacion": "2026-12-17T13:06:41.448Z"
+    "compra": 40.4,
+    "venta": 42.8,
+    "fechaActualizacion": "2026-12-17T14:07:06.648Z"
   },
   {
     "moneda": "USD-EBROU",
     "nombre": "Dólar eBROU",
-    "compra": 41,
-    "venta": 42.4,
-    "fechaActualizacion": "2026-12-17T13:06:41.448Z"
+    "compra": 40.9,
+    "venta": 42.3,
+    "fechaActualizacion": "2026-12-17T14:07:06.648Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
-    "compra": 42.32,
-    "venta": 46.88,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "compra": 42.39,
+    "venta": 46.97,
+    "fechaActualizacion": "2026-12-17T14:07:06.648Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
     "compra": 0.02,
     "venta": 0.2,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real",
     "compra": 6.65,
     "venta": 8.35,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "GBP",
     "nombre": "Libra Esterlina",
-    "compra": 50.4,
-    "venta": 56.78,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "compra": 50.37,
+    "venta": 56.75,
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "CHF",
     "nombre": "Franco Suizo",
-    "compra": 45.52,
-    "venta": 49.98,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "compra": 45.67,
+    "venta": 50.16,
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "PYG",
     "nombre": "Guaraní",
-    "compra": 0.00632,
-    "venta": 0.00698,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "compra": 0.00628,
+    "venta": 0.007,
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "UI",
     "nombre": "Unidad Indexada",
     "compra": null,
     "venta": 6.7369,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   },
   {
     "moneda": "XAU",
     "nombre": "Onza Troy De Oro",
-    "compra": 146368.215,
-    "venta": 159032.874,
-    "fechaActualizacion": "2026-12-17T13:06:41.449Z"
+    "compra": 147400.612,
+    "venta": 158296.656,
+    "fechaActualizacion": "2026-12-17T14:07:06.649Z"
   }
 ]
