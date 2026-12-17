@@ -19,9 +19,9 @@
     "moneda": "BRL",
     "casa": "oficial",
     "nombre": "Real Brasileño",
-    "compra": 285.4136,
-    "venta": 285.5628,
-    "fechaActualizacion": "2026-12-17T17:58:00.000Z"
+    "compra": 285.451,
+    "venta": 285.6002,
+    "fechaActualizacion": "2026-12-17T18:03:00.000Z"
   },
   {
     "moneda": "CLP",
@@ -29,14 +29,14 @@
     "nombre": "Peso Chileno",
     "compra": 1.5945,
     "venta": 1.5945,
-    "fechaActualizacion": "2026-12-17T17:58:00.000Z"
+    "fechaActualizacion": "2026-12-17T18:03:00.000Z"
   },
   {
     "moneda": "UYU",
     "casa": "oficial",
     "nombre": "Peso Uruguayo",
-    "compra": 38.7079,
-    "venta": 38.7081,
-    "fechaActualizacion": "2026-12-17T17:54:00.000Z"
+    "compra": 38.7086,
+    "venta": 38.7089,
+    "fechaActualizacion": "2026-12-17T18:03:00.000Z"
   }
 ]
