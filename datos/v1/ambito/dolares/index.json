@@ -12,46 +12,46 @@
     "moneda": "USD",
     "casa": "blue",
     "nombre": "Blue",
-    "compra": 1680,
-    "venta": 1700,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z",
-    "variacion": -0.29
+    "compra": 1675,
+    "venta": 1695,
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z",
+    "variacion": -0.59
   },
   {
     "moneda": "USD",
     "casa": "bolsa",
     "nombre": "Bolsa",
-    "compra": 1648.43,
-    "venta": 1648.43,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z",
+    "compra": 1648.78,
+    "venta": 1648.78,
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z",
     "variacion": -0.1
   },
   {
     "moneda": "USD",
     "casa": "contadoconliqui",
     "nombre": "Contado con liquidación",
-    "compra": 1740.08,
-    "venta": 1740.08,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z",
-    "variacion": -0.6
+    "compra": 1742.96,
+    "venta": 1742.96,
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z",
+    "variacion": -0.5
   },
   {
     "moneda": "USD",
     "casa": "mayorista",
     "nombre": "Mayorista",
-    "compra": 1609,
-    "venta": 1618,
-    "fechaActualizacion": "2026-12-17T12:31:00.000Z",
-    "variacion": 0
+    "compra": 1610,
+    "venta": 1619,
+    "fechaActualizacion": "2026-12-17T15:04:00.000Z",
+    "variacion": 0.06
   },
   {
     "moneda": "USD",
     "casa": "cripto",
     "nombre": "Cripto",
-    "compra": 1739.35,
-    "venta": 1739.35,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z",
-    "variacion": 0
+    "compra": 1740.7,
+    "venta": 1740.7,
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z",
+    "variacion": -0.02
   },
   {
     "moneda": "USD",
@@ -59,7 +59,7 @@
     "nombre": "Tarjeta",
     "compra": 1595,
     "venta": 2138.5,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z",
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z",
     "variacion": 0
   },
   {
@@ -69,6 +69,6 @@
     "compra": 1595,
     "venta": 1645,
     "variacion": 0,
-    "fechaActualizacion": "2026-12-17T14:50:00.000Z"
+    "fechaActualizacion": "2026-12-17T15:05:00.000Z"
   }
 ]
