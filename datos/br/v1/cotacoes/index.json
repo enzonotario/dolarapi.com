@@ -2,41 +2,41 @@
   {
     "moeda": "ARS",
     "nome": "Peso Argentino",
-    "compra": 0.003481,
-    "venda": 0.00349,
+    "compra": 0.003496,
+    "venda": 0.003496,
     "fechoAnterior": 0.0035,
-    "dataAtualizacao": "2026-12-18T20:06:58.678Z"
+    "dataAtualizacao": "2026-12-19T12:07:18.030Z"
   },
   {
     "moeda": "USD",
     "nome": "Dólar",
-    "compra": 5.6593,
-    "venda": 5.6612,
-    "fechoAnterior": 5.6673,
-    "dataAtualizacao": "2026-12-02T21:06:01.000Z"
+    "compra": 5.676,
+    "venda": 5.6779,
+    "fechoAnterior": 5.6782,
+    "dataAtualizacao": "2023-12-18T00:00:00.000Z"
   },
   {
     "moeda": "EUR",
     "nome": "Euro",
-    "compra": 6.0463,
-    "venda": 6.0478,
+    "compra": 6.0573,
+    "venda": 6.058,
     "fechoAnterior": 6.0809,
-    "dataAtualizacao": "2026-12-18T20:07:09.079Z"
+    "dataAtualizacao": "2026-12-19T12:07:28.510Z"
   },
   {
     "moeda": "CLP",
     "nome": "Peso Chileno",
-    "compra": 0.005589,
-    "venda": 0.005591,
+    "compra": 0.005597,
+    "venda": 0.005599,
     "fechoAnterior": 0.005584,
-    "dataAtualizacao": "2026-12-18T20:07:13.456Z"
+    "dataAtualizacao": "2026-12-19T12:07:32.590Z"
   },
   {
     "moeda": "UYU",
     "nome": "Peso Uruguayo",
-    "compra": 0.1355,
-    "venda": 0.1355,
+    "compra": 0.1359,
+    "venda": 0.1359,
     "fechoAnterior": 0.1355,
-    "dataAtualizacao": "2026-12-18T20:07:17.757Z"
+    "dataAtualizacao": "2026-12-19T12:07:37.157Z"
   }
 ]
