@@ -27,5 +27,8 @@ describe('static agentic 404 artifact writers', () => {
     expect(src).toContain('application/ld+json')
     expect(src).toContain('SoftwareApplication')
     expect(src).toContain('DolarApi.com')
+    expect(src).toContain('"@type":"Dataset"')
+    expect(src).toContain('"license":"https://dolarapi.com/docs/uso.html"')
+    expect(src).toContain('"creator":{"@type":"Organization","name":"DolarApi.com"')
   })
 })

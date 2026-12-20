@@ -58,6 +58,11 @@ head:
       { type: 'application/ld+json' },
       '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DolarApi.com","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública y gratuita de cotizaciones de dólar y monedas en América Latina. JSON estático por región, sin autenticación.","url":"https://dolarapi.com","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/dolarapi.com","https://twitter.com/dolarapi","https://twitter.com/enzonotario_"]}',
     ]
+  - [
+      'script',
+      { type: 'application/ld+json' },
+      '{"@context":"https://schema.org","@type":"Dataset","name":"Cotizaciones de dólar y monedas de DolarApi","alternateName":["DolarApi","dolarapi.com"],"description":"Cotizaciones públicas de dólar y otras monedas en América Latina, servidas por DolarApi en JSON estático por región y sin autenticación.","url":"https://dolarapi.com/","identifier":"https://dolarapi.com/v1/dolares","isAccessibleForFree":true,"inLanguage":"es-AR","license":"https://dolarapi.com/docs/uso.html","creator":{"@type":"Organization","name":"DolarApi.com","url":"https://dolarapi.com"},"publisher":{"@type":"Organization","name":"DolarApi.com","url":"https://dolarapi.com"},"keywords":["dólar","cotizaciones","monedas","Argentina","América Latina"],"distribution":[{"@type":"DataDownload","name":"Dólares en Argentina","encodingFormat":"application/json","contentUrl":"https://dolarapi.com/v1/dolares"}]}',
+    ]
 ---
 
 <script setup>
