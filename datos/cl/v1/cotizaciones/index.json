@@ -2,41 +2,41 @@
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
-    "compra": 0.6078,
-    "venta": 0.64251,
-    "ultimoCierre": 0.62343,
-    "fechaActualizacion": "2026-12-20T12:06:26.977Z"
+    "compra": 0.60771,
+    "venta": 0.64241,
+    "ultimoCierre": 0.62515,
+    "fechaActualizacion": "2026-12-21T12:06:51.385Z"
   },
   {
     "moneda": "USD",
     "nombre": "Dólar",
-    "compra": 1013.2,
-    "venta": 1015,
-    "ultimoCierre": 1014.1,
-    "fechaActualizacion": "2026-12-20T12:06:32.192Z"
+    "compra": 1004.06,
+    "venta": 1005.36,
+    "ultimoCierre": 1013.2,
+    "fechaActualizacion": "2026-12-21T12:07:00.049Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
     "compra": 1054.32,
     "venta": 1114.52,
-    "ultimoCierre": 1079.67,
-    "fechaActualizacion": "2026-12-20T12:06:36.493Z"
+    "ultimoCierre": 1084.42,
+    "fechaActualizacion": "2026-12-21T12:06:55.700Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real Brasileño",
-    "compra": 178.475,
-    "venta": 178.792,
-    "ultimoCierre": 179.098,
-    "fechaActualizacion": "2026-12-20T12:06:31.629Z"
+    "compra": 176.865,
+    "venta": 177.094,
+    "ultimoCierre": 178.633,
+    "fechaActualizacion": "2026-12-21T12:06:54.063Z"
   },
   {
     "moneda": "UYU",
     "nombre": "Peso Uruguayo",
-    "compra": 24.25,
-    "venta": 24.29,
-    "ultimoCierre": 24.28,
-    "fechaActualizacion": "2026-12-20T12:06:27.801Z"
+    "compra": 23.95,
+    "venta": 23.98,
+    "ultimoCierre": 24.27,
+    "fechaActualizacion": "2026-12-21T12:06:50.300Z"
   }
 ]
