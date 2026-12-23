@@ -4,69 +4,69 @@
     "nombre": "Dólar",
     "compra": 40.1,
     "venta": 42.5,
-    "fechaActualizacion": "2026-12-23T20:07:00.228Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.962Z"
   },
   {
     "moneda": "USD-EBROU",
     "nombre": "Dólar eBROU",
     "compra": 40.6,
     "venta": 42,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.962Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
     "compra": 41.94,
     "venta": 46.49,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.962Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
     "compra": 0.02,
     "venta": 0.2,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.962Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real",
     "compra": 6.75,
     "venta": 8.45,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.962Z"
   },
   {
     "moneda": "GBP",
     "nombre": "Libra Esterlina",
     "compra": 49.92,
     "venta": 56.29,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.963Z"
   },
   {
     "moneda": "CHF",
     "nombre": "Franco Suizo",
     "compra": 45.49,
     "venta": 49.99,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.963Z"
   },
   {
     "moneda": "PYG",
     "nombre": "Guaraní",
     "compra": 0.00633,
     "venta": 0.00706,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.963Z"
   },
   {
     "moneda": "UI",
     "nombre": "Unidad Indexada",
     "compra": null,
     "venta": 6.7408,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.963Z"
   },
   {
     "moneda": "XAU",
     "nombre": "Onza Troy De Oro",
     "compra": 143118.504,
     "venta": 153559.2278,
-    "fechaActualizacion": "2026-12-23T20:07:00.229Z"
+    "fechaActualizacion": "2026-12-23T21:06:49.963Z"
   }
 ]
