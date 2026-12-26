@@ -5,15 +5,15 @@
     "compra": 0.605,
     "venta": 0.63955,
     "ultimoCierre": 0.62227,
-    "fechaActualizacion": "2026-12-25T20:06:31.100Z"
+    "fechaActualizacion": "2026-12-26T12:06:35.186Z"
   },
   {
     "moneda": "USD",
     "nombre": "Dólar",
     "compra": 1012.93,
     "venta": 1013.83,
-    "ultimoCierre": 1013.9,
-    "fechaActualizacion": "2026-12-25T20:06:30.755Z"
+    "ultimoCierre": 1012.93,
+    "fechaActualizacion": "2026-12-26T12:06:36.801Z"
   },
   {
     "moneda": "EUR",
@@ -21,7 +21,7 @@
     "compra": 1054.37,
     "venta": 1114.57,
     "ultimoCierre": 1084.47,
-    "fechaActualizacion": "2026-12-25T20:06:30.133Z"
+    "fechaActualizacion": "2026-12-26T12:06:35.990Z"
   },
   {
     "moneda": "BRL",
@@ -29,7 +29,7 @@
     "compra": 179.305,
     "venta": 179.464,
     "ultimoCierre": 179.618,
-    "fechaActualizacion": "2026-12-25T20:06:34.316Z"
+    "fechaActualizacion": "2026-12-26T12:06:35.358Z"
   },
   {
     "moneda": "UYU",
@@ -37,6 +37,6 @@
     "compra": 24.43,
     "venta": 24.45,
     "ultimoCierre": 24.47,
-    "fechaActualizacion": "2026-12-25T20:06:29.464Z"
+    "fechaActualizacion": "2026-12-26T12:06:40.290Z"
   }
 ]
