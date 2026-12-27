@@ -1,11 +1,9 @@
 import tryToCatch from 'try-to-catch'
-import { monedas } from '@/br/constantes.br.js'
+import { CAMPOS_PRECIO_BR, monedas } from '@/br/constantes.br.js'
 import extraerUsdBrl from '@/br/yahoo.extractor.br.js'
 import { grupo, logError } from '@/log.js'
-import {
-  debeEjecutarFirecrawlAhora,
-  scrapearConFirecrawl,
-} from '@/utils/firecrawl.js'
+import { debeEjecutarFirecrawlAhora } from '@/utils/firecrawl.js'
+import { extraerPreciosInvesting } from '@/utils/investing.js'
 
 export default async function () {
   const cotizaciones = []
@@ -35,39 +33,13 @@ export default async function () {
         continue
       }
 
-      const monedaEnMinusculas = moneda.codigo.toLowerCase()
-      const url = `https://es.investing.com/currencies/${monedaEnMinusculas}-brl`
+      const precios = await extraerPreciosInvesting(log, moneda.codigo, 'BRL', CAMPOS_PRECIO_BR)
 
-      const [error, datos] = await tryToCatch(scrapearConFirecrawl, log, {
-        url,
-        prompt: 'Extrae los valores de compra (bid), venta (ask), cierre anterior (prevClose) y fecha de actualización de la cotización de la moneda.',
-        schema: {
-          compra: {
-            type: 'number',
-            description: 'Valor de compra (bid) de la moneda',
-          },
-          venda: {
-            type: 'number',
-            description: 'Valor de venta (ask) de la moneda',
-          },
-          fechoAnterior: {
-            type: 'number',
-            description: 'Valor de cierre anterior (prevClose) de la moneda',
-          },
-        },
-        required: ['compra', 'venda', 'fechoAnterior'],
-      })
-
-      if (error) {
-        logError(log, error)
-      }
-      else if (datos) {
+      if (precios) {
         cotizaciones.push({
           moeda: moneda.codigo.toUpperCase(),
           nome: moneda.nombre,
-          compra: datos.compra,
-          venda: datos.venda,
-          fechoAnterior: datos.fechoAnterior,
+          ...precios,
           dataAtualizacao: new Date().toISOString(),
         })
       }

@@ -1,4 +1,5 @@
 import {
+  CAMPOS_PRECIO,
   camposAtipicos,
   camposConErrorDeEscala,
   registrarAtipica,
@@ -15,6 +16,8 @@ import {
  * @param {object} opciones.pendientes Candidatas atípicas, por moneda.
  * @param {boolean} [opciones.descartarErroresDeEscala] Descarta siempre los
  *   errores de escala (x1000 o /1000), aunque se repitan.
+ * @param {string} [opciones.campoMoneda] Campo con el código de la moneda.
+ * @param {string[]} [opciones.camposPrecio] Campos de precio que se comparan.
  * @returns {{ cotizaciones: object[], pendientes: object }} Cotizaciones a
  *   publicar y candidatas que siguen pendientes.
  */
@@ -24,11 +27,14 @@ export function combinarCotizaciones({
   valoresNuevos,
   pendientes,
   descartarErroresDeEscala = false,
+  campoMoneda = 'moneda',
+  camposPrecio = CAMPOS_PRECIO,
 }) {
   const pendientesNuevos = {}
 
   const cotizaciones = valoresActuales.map((cotizacion) => {
-    const cotizacionNueva = valoresNuevos.find(item => item && item.moneda === cotizacion.moneda)
+    const moneda = cotizacion[campoMoneda]
+    const cotizacionNueva = valoresNuevos.find(item => item && item[campoMoneda] === moneda)
 
     if (!cotizacionNueva) {
       // Si la moneda no viene en esta corrida, se conserva la cotización
@@ -38,14 +44,14 @@ export function combinarCotizaciones({
     }
 
     const camposEscala = descartarErroresDeEscala
-      ? camposConErrorDeEscala(cotizacionNueva, cotizacion)
+      ? camposConErrorDeEscala(cotizacionNueva, cotizacion, camposPrecio)
       : []
 
     if (camposEscala.length > 0) {
       // No se registra como pendiente: un error de escala se repite en cada
       // corrida, por lo que la repetición no demuestra que sea correcto.
       log.warn({
-        moneda: cotizacion.moneda,
+        moneda,
         campos: camposEscala,
         valorAnterior: Object.fromEntries(
           camposEscala.map(campo => [campo, cotizacion[campo]]),
@@ -59,18 +65,18 @@ export function combinarCotizaciones({
       return cotizacion
     }
 
-    const campos = camposAtipicos(cotizacionNueva, cotizacion)
+    const campos = camposAtipicos(cotizacionNueva, cotizacion, camposPrecio)
 
     if (campos.length > 0) {
       const { pendiente, confirmada } = registrarAtipica(
-        pendientes[cotizacion.moneda],
+        pendientes[moneda],
         cotizacionNueva,
         campos,
       )
 
       if (confirmada) {
         log.warn({
-          moneda: cotizacion.moneda,
+          moneda,
           campos,
           repeticiones: pendiente.repeticiones,
           valorAnterior: Object.fromEntries(
@@ -82,10 +88,10 @@ export function combinarCotizaciones({
         return cotizacionNueva
       }
 
-      pendientesNuevos[cotizacion.moneda] = pendiente
+      pendientesNuevos[moneda] = pendiente
 
       log.warn({
-        moneda: cotizacion.moneda,
+        moneda,
         campos,
         valorAnterior: Object.fromEntries(
           campos.map(campo => [campo, cotizacion[campo]]),
@@ -104,7 +110,7 @@ export function combinarCotizaciones({
   })
 
   valoresNuevos.forEach((cotizacionNueva) => {
-    if (cotizacionNueva && !cotizaciones.find(c => c.moneda === cotizacionNueva.moneda)) {
+    if (cotizacionNueva && !cotizaciones.find(c => c[campoMoneda] === cotizacionNueva[campoMoneda])) {
       cotizaciones.push(cotizacionNueva)
     }
   })
