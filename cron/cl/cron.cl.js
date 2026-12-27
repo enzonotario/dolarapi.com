@@ -1,13 +1,17 @@
 import tryToCatch from 'try-to-catch'
 import extraer from '@/cl/investing.extractor.cl.js'
 import { grupo, logError } from '@/log.js'
+import { combinarCotizaciones } from '@/utils/atipicas.js'
+import {
+  debeEjecutarFirecrawlAhora,
+  registrarRegionFallida,
+} from '@/utils/firecrawl.js'
 import {
   escribirEstadoRegion,
   escribirRutaRegion,
   leerEstadoRegion,
   leerRutaRegion,
 } from '@/utils/rutas.js'
-import { camposAtipicos, registrarAtipica } from '@/utils/valores.js'
 
 const ESTADO_ATIPICAS = 'cotizaciones-atipicas'
 
@@ -20,7 +24,13 @@ export default async function () {
 
   const valoresActuales = (await leerRutaRegion('cl', '/cotizaciones')) || []
 
+  const correspondeExtraer = debeEjecutarFirecrawlAhora()
+
   const [error, valoresNuevos] = await tryToCatch(extraer)
+
+  if (correspondeExtraer && !valoresNuevos?.length) {
+    registrarRegionFallida('cl')
+  }
 
   if (error) {
     logError(log, error)
@@ -38,67 +48,11 @@ export default async function () {
     return
   }
 
-  const pendientes = leerEstadoRegion('cl', ESTADO_ATIPICAS) || {}
-  const pendientesNuevos = {}
-
-  const cotizaciones = valoresActuales.map((cotizacion) => {
-    const cotizacionNueva = valoresNuevos.find(item => item && item.moneda === cotizacion.moneda)
-
-    if (!cotizacionNueva) {
-      // Si la moneda no viene en esta corrida, se conserva la cotización
-      // publicada pero se reinicia el contador de atípicas: la recuperación
-      // exige apariciones consecutivas del mismo candidato.
-      return cotizacion
-    }
-
-    const campos = camposAtipicos(cotizacionNueva, cotizacion)
-
-    if (campos.length > 0) {
-      const { pendiente, confirmada } = registrarAtipica(
-        pendientes[cotizacion.moneda],
-        cotizacionNueva,
-        campos,
-      )
-
-      if (confirmada) {
-        log.warn({
-          moneda: cotizacion.moneda,
-          campos,
-          repeticiones: pendiente.repeticiones,
-          valorAnterior: Object.fromEntries(
-            campos.map(campo => [campo, cotizacion[campo]]),
-          ),
-          msg: 'Cotización atípica aceptada tras repetirse en ejecuciones consecutivas',
-        })
-
-        return cotizacionNueva
-      }
-
-      pendientesNuevos[cotizacion.moneda] = pendiente
-
-      log.warn({
-        moneda: cotizacion.moneda,
-        campos,
-        valorAnterior: Object.fromEntries(
-          campos.map(campo => [campo, cotizacion[campo]]),
-        ),
-        valorNuevo: Object.fromEntries(
-          campos.map(campo => [campo, cotizacionNueva[campo]]),
-        ),
-        repeticiones: pendiente.repeticiones,
-        msg: 'Cotización descartada por variación atípica',
-      })
-
-      return cotizacion
-    }
-
-    return cotizacionNueva
-  })
-
-  valoresNuevos.forEach((cotizacionNueva) => {
-    if (cotizacionNueva && !cotizaciones.find(c => c.moneda === cotizacionNueva.moneda)) {
-      cotizaciones.push(cotizacionNueva)
-    }
+  const { cotizaciones, pendientes } = combinarCotizaciones({
+    log,
+    valoresActuales,
+    valoresNuevos,
+    pendientes: leerEstadoRegion('cl', ESTADO_ATIPICAS) || {},
   })
 
   cotizaciones.forEach((cotizacion) => {
@@ -107,7 +61,7 @@ export default async function () {
   })
 
   escribirRutaRegion('cl', '/cotizaciones', cotizaciones)
-  escribirEstadoRegion('cl', ESTADO_ATIPICAS, pendientesNuevos)
+  escribirEstadoRegion('cl', ESTADO_ATIPICAS, pendientes)
 
   log.info('Fin')
 }

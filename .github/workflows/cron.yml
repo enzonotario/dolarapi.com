@@ -89,6 +89,7 @@ jobs:
         run: pnpm run cron:build
 
       - name: Run cron
+        id: cron
         run: pnpm run cron:run
         env:
           # workflow_dispatch usa inputs.region; el schedule 04:01 solo corre VE.
@@ -120,4 +121,11 @@ jobs:
             echo "Push rejected (attempt $attempt), retrying..."
             sleep $((attempt * 2))
           done
+          exit 1
+
+      # Va después del commit para no bloquear los datos de las demás regiones.
+      - name: Fail if a region got no Firecrawl data
+        if: steps.cron.outputs.firecrawl_fallido_cl || steps.cron.outputs.firecrawl_fallido_br || steps.cron.outputs.firecrawl_fallido_co
+        run: |
+          echo "Regiones sin cotizaciones de Firecrawl:${{ steps.cron.outputs.firecrawl_fallido_cl && ' cl' }}${{ steps.cron.outputs.firecrawl_fallido_br && ' br' }}${{ steps.cron.outputs.firecrawl_fallido_co && ' co' }}"
           exit 1

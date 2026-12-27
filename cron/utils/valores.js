@@ -1,5 +1,7 @@
 import process from 'node:process'
 
+const CAMPOS_PRECIO = ['compra', 'venta', 'ultimoCierre']
+
 /**
  * Variación máxima permitida, en porcentaje, entre una cotización nueva y la
  * última almacenada. Se puede configurar con la variable de entorno
@@ -66,14 +68,29 @@ export function camposAtipicos(
   anterior,
   maxVariacion = maxVariacionPorcentual(),
 ) {
-  const campos = ['compra', 'venta', 'ultimoCierre']
-
-  return campos.filter((campo) => {
+  return CAMPOS_PRECIO.filter((campo) => {
     if (nueva[campo] == null) {
       return false
     }
 
     return esValorAtipico(nueva[campo], anterior[campo], maxVariacion)
+  })
+}
+
+/**
+ * Devuelve los campos cuya relación con la cotización anterior es de
+ * alrededor de 1000 o 1/1000 (±20 %), típica de confundir el separador
+ * decimal con el de miles.
+ *
+ * @param {object} nueva
+ * @param {object} anterior
+ * @returns {string[]} Campos con error de escala.
+ */
+export function camposConErrorDeEscala(nueva, anterior) {
+  return CAMPOS_PRECIO.filter((campo) => {
+    const relacion = nueva[campo] / anterior[campo]
+
+    return [relacion, 1 / relacion].some(valor => valor >= 800 && valor <= 1200)
   })
 }
 

@@ -3,6 +3,10 @@ import { guardarCotizacionesBr } from '@/br/db.br.js'
 import extraer from '@/br/investing.extractor.br.js'
 import { grupo, logError } from '@/log.js'
 import {
+  debeEjecutarFirecrawlAhora,
+  registrarRegionFallida,
+} from '@/utils/firecrawl.js'
+import {
   escribirRutaRegion,
   leerRutaRegion,
 } from '@/utils/rutas.js'
@@ -16,7 +20,14 @@ export default async function () {
 
   const valoresActuales = (await leerRutaRegion('br', '/cotacoes')) || []
 
+  const correspondeExtraer = debeEjecutarFirecrawlAhora()
+
   const [errorExtraccion, valoresNuevos] = await tryToCatch(extraer)
+
+  // Todas las cotizaciones de br, incluido USD, provienen de Firecrawl.
+  if (correspondeExtraer && !valoresNuevos?.length) {
+    registrarRegionFallida('br')
+  }
 
   if (errorExtraccion) {
     logError(log, errorExtraccion)
