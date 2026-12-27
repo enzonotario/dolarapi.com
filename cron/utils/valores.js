@@ -1,6 +1,6 @@
 import process from 'node:process'
 
-const CAMPOS_PRECIO = ['compra', 'venta', 'ultimoCierre']
+export const CAMPOS_PRECIO = ['compra', 'venta', 'ultimoCierre']
 
 /**
  * Variación máxima permitida, en porcentaje, entre una cotización nueva y la
@@ -60,15 +60,17 @@ export function esValorAtipico(
  *
  * @param {object} nueva
  * @param {object} anterior
+ * @param {string[]} [campos] Campos de precio que se comparan.
  * @param {number} [maxVariacion]
  * @returns {string[]} Campos atípicos de la cotización nueva.
  */
 export function camposAtipicos(
   nueva,
   anterior,
+  campos = CAMPOS_PRECIO,
   maxVariacion = maxVariacionPorcentual(),
 ) {
-  return CAMPOS_PRECIO.filter((campo) => {
+  return campos.filter((campo) => {
     if (nueva[campo] == null) {
       return false
     }
@@ -84,10 +86,11 @@ export function camposAtipicos(
  *
  * @param {object} nueva
  * @param {object} anterior
+ * @param {string[]} [campos] Campos de precio que se comparan.
  * @returns {string[]} Campos con error de escala.
  */
-export function camposConErrorDeEscala(nueva, anterior) {
-  return CAMPOS_PRECIO.filter((campo) => {
+export function camposConErrorDeEscala(nueva, anterior, campos = CAMPOS_PRECIO) {
+  return campos.filter((campo) => {
     const relacion = nueva[campo] / anterior[campo]
 
     return [relacion, 1 / relacion].some(valor => valor >= 800 && valor <= 1200)

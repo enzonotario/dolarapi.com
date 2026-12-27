@@ -228,4 +228,19 @@ describe('cron.cl.js', () => {
     expect(mocks.escribirRutaRegion).not.toHaveBeenCalled()
     expect(mocks.estado['cl/cotizaciones-atipicas'].USD.repeticiones).toBe(2)
   })
+
+  it.each([1000, 1 / 1000])('nunca acepta un error de escala (x%d) aunque se repita', async (factor) => {
+    mocks.extraer.mockResolvedValue([{
+      ...cotizacionNormal,
+      compra: cotizacionNormal.compra * factor,
+      venta: cotizacionNormal.venta * factor,
+      ultimoCierre: cotizacionNormal.ultimoCierre * factor,
+    }])
+
+    for (let corrida = 1; corrida <= 5; corrida++) {
+      await cron()
+      expect(cotizacionesEscritas()).toEqual(valoresActuales)
+      expect(mocks.estado['cl/cotizaciones-atipicas']).toEqual({})
+    }
+  })
 })

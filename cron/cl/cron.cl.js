@@ -53,6 +53,7 @@ export default async function () {
     valoresActuales,
     valoresNuevos,
     pendientes: leerEstadoRegion('cl', ESTADO_ATIPICAS) || {},
+    descartarErroresDeEscala: true,
   })
 
   cotizaciones.forEach((cotizacion) => {

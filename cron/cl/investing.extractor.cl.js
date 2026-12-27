@@ -1,10 +1,7 @@
-import tryToCatch from 'try-to-catch'
 import { monedas } from '@/cl/constantes.cl.js'
-import { grupo, logError } from '@/log.js'
-import {
-  debeEjecutarFirecrawlAhora,
-  scrapearConFirecrawl,
-} from '@/utils/firecrawl.js'
+import { grupo } from '@/log.js'
+import { debeEjecutarFirecrawlAhora } from '@/utils/firecrawl.js'
+import { extraerPreciosInvesting } from '@/utils/investing.js'
 
 export default async function () {
   if (!debeEjecutarFirecrawlAhora()) {
@@ -16,48 +13,21 @@ export default async function () {
     extractor: 'investing.extractor.cl.js',
   })
 
-  const resultados = await Promise.all(monedas
-    .filter(moneda => moneda.codigo !== 'CLP')
-    .map(async (moneda) => {
-      const monedaEnMinusculas = moneda.codigo.toLowerCase()
-      const url = `https://es.investing.com/currencies/${monedaEnMinusculas}-clp`
+  const cotizaciones = []
 
-      const [error, datos] = await tryToCatch(scrapearConFirecrawl, log, {
-        url,
-        prompt: 'Extrae los valores de compra (bid), venta (ask), cierre anterior (prevClose) y fecha de actualización de la cotización de la moneda.',
-        schema: {
-          compra: {
-            type: 'number',
-            description: 'Valor de compra (bid) de la moneda',
-          },
-          venta: {
-            type: 'number',
-            description: 'Valor de venta (ask) de la moneda',
-          },
-          ultimoCierre: {
-            type: 'number',
-            description: 'Valor de cierre anterior (prevClose) de la moneda',
-          },
-        },
-        required: ['compra', 'venta', 'ultimoCierre'],
-      })
+  // Las solicitudes son secuenciales para no superar el límite de Firecrawl.
+  for (const moneda of monedas.filter(moneda => moneda.codigo !== 'CLP')) {
+    const precios = await extraerPreciosInvesting(log, moneda.codigo, 'CLP')
 
-      if (error) {
-        logError(log, error, {
-          moneda: moneda.codigo,
-        })
-        return null
-      }
-
-      return {
+    if (precios) {
+      cotizaciones.push({
         moneda: moneda.codigo.toUpperCase(),
         nombre: moneda.nombre,
-        compra: datos.compra,
-        venta: datos.venta,
-        ultimoCierre: datos.ultimoCierre,
+        ...precios,
         fechaActualizacion: new Date().toISOString(),
-      }
-    }))
+      })
+    }
+  }
 
-  return resultados.filter(resultado => resultado !== null)
+  return cotizaciones
 }
