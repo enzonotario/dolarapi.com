@@ -8802,7 +8802,14 @@
     "fuente": "paralelo",
     "compra": null,
     "venta": null,
-    "promedio": 1103.231106,
+    "promedio": 1103.077465,
     "fecha": "2026-12-28"
+  },
+  {
+    "fuente": "oficial",
+    "compra": null,
+    "venta": null,
+    "promedio": 950.0484,
+    "fecha": "2026-12-29"
   }
 ]
