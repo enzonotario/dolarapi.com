@@ -5,6 +5,12 @@ import { grupo, logError } from '@/log.js'
 import { leerRuta } from '@/utils/rutas.js'
 import { unificar } from '@/utils/unificar.js'
 
+// Casas cuya diferencia entre compra y venta se controla. En 2026 no superó el
+// 3,6 % con datos correctos.
+const CASAS_CON_CONTROL_DE_DIFERENCIA = ['bolsa', 'contadoconliqui']
+
+const DIFERENCIA_MAXIMA = 0.05
+
 async function nuevosValores() {
   const log = grupo({
     cron: 'cron.ar.js',
@@ -36,11 +42,48 @@ async function nuevosValores() {
   const dolares = [
     ...(dolarOficial ? [dolarOficial] : []),
     ...dolaresMayoristaAmbito,
-    ...(dolaresNoCalculados || []).filter(dolar => !['oficial', 'mayorista'].includes(dolar.casa)),
+    ...reemplazarDolaresInvalidos({ log, dolares: dolaresNoCalculados, dolaresAmbito })
+      .filter(dolar => !['oficial', 'mayorista'].includes(dolar.casa)),
     ...(dolarOficial ? [calcularDolarTarjeta(dolarOficial)] : []),
   ]
 
   return dolares
+}
+
+export function tieneDiferenciaValida({ compra, venta }) {
+  return compra > 0
+    && venta >= compra
+    && (venta - compra) / compra <= DIFERENCIA_MAXIMA
+}
+
+/**
+ * Reemplaza por el valor de Ámbito los dólares MEP y CCL de DolarHoy cuya
+ * diferencia entre compra y venta no es válida. Si Ámbito tampoco tiene un valor
+ * válido, omite el dólar para que se conserve el publicado.
+ */
+export function reemplazarDolaresInvalidos({ log, dolares, dolaresAmbito }) {
+  return (dolares || []).flatMap((dolar) => {
+    if (!CASAS_CON_CONTROL_DE_DIFERENCIA.includes(dolar.casa) || tieneDiferenciaValida(dolar)) {
+      return [dolar]
+    }
+
+    const dolarAmbito = (dolaresAmbito || [])
+      .find(({ casa }) => casa === dolar.casa)
+
+    const reemplazo = dolarAmbito && tieneDiferenciaValida(dolarAmbito)
+      ? normalizarDolar(dolarAmbito)
+      : null
+
+    log.warn({
+      msg: 'Cotización de DolarHoy descartada por diferencia entre compra y venta',
+      casa: dolar.casa,
+      compra: dolar.compra,
+      venta: dolar.venta,
+      reemplazo: reemplazo ? 'ambito' : 'publicado',
+    })
+
+    return reemplazo ? [reemplazo] : []
+  })
 }
 
 export function normalizarDolar(dolar) {
