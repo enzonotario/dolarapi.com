@@ -71,7 +71,8 @@ export async function extraerInvertirOnline() {
       .text()
       .trim()
 
-    const fechaParseada = parse(fecha, 'd/M/yyyy H:m:s', new Date())
+    // InvertirOnline informa la hora de Argentina sin indicar la zona horaria.
+    const fechaParseada = parse(`${fecha} -03`, 'd/M/yyyy H:m:s x', new Date())
 
     cotizaciones.push({
       monedaNombre,
