@@ -2,10 +2,10 @@
   {
     "moneda": "USD",
     "nombre": "Dólar",
-    "compra": 3399.24,
-    "venta": 3402.74,
-    "ultimoCierre": 3402.77,
-    "fechaActualizacion": "2026-12-27T12:44:37.884Z"
+    "compra": 3398.18,
+    "venta": 3401.68,
+    "ultimoCierre": 3400.99,
+    "fechaActualizacion": "2026-12-28T12:07:27.785Z"
   },
   {
     "moneda": "EUR",
@@ -13,46 +13,46 @@
     "compra": 3522,
     "venta": 3781.4,
     "ultimoCierre": 3651.7,
-    "fechaActualizacion": "2026-12-27T12:44:42.392Z"
+    "fechaActualizacion": "2026-12-28T12:07:32.168Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real Brasileño",
-    "compra": 601.72,
-    "venta": 602.34,
-    "ultimoCierre": 602.35,
-    "fechaActualizacion": "2026-12-27T12:44:46.752Z"
+    "compra": 601.53,
+    "venta": 602.15,
+    "ultimoCierre": 602.03,
+    "fechaActualizacion": "2026-12-28T12:07:36.647Z"
   },
   {
     "moneda": "MXN",
     "nombre": "Peso Mexicano",
-    "compra": 171.12,
-    "venta": 171.29,
-    "ultimoCierre": 171.44,
-    "fechaActualizacion": "2026-12-27T12:44:50.840Z"
+    "compra": 170.1,
+    "venta": 170.28,
+    "ultimoCierre": 171.21,
+    "fechaActualizacion": "2026-12-28T12:07:41.184Z"
   },
   {
     "moneda": "CLP",
     "nombre": "Peso Chileno",
-    "compra": 3.3544,
-    "venta": 3.3578,
-    "ultimoCierre": 3.3535,
-    "fechaActualizacion": "2026-12-27T12:44:54.857Z"
+    "compra": 3.3232,
+    "venta": 3.3266,
+    "ultimoCierre": 3.3561,
+    "fechaActualizacion": "2026-12-28T12:07:45.770Z"
   },
   {
     "moneda": "PEN",
     "nombre": "Sol Peruano",
-    "compra": 973.35,
-    "venta": 974.36,
-    "ultimoCierre": 974.36,
-    "fechaActualizacion": "2026-12-27T12:44:58.998Z"
+    "compra": 973.05,
+    "venta": 974.05,
+    "ultimoCierre": 973.85,
+    "fechaActualizacion": "2026-12-28T12:07:49.722Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
-    "compra": 2.0889,
-    "venta": 2.0911,
-    "ultimoCierre": 2.0876,
-    "fechaActualizacion": "2026-12-27T12:45:02.550Z"
+    "compra": 2.0848,
+    "venta": 2.0869,
+    "ultimoCierre": 2.09,
+    "fechaActualizacion": "2026-12-28T12:07:53.616Z"
   }
 ]
