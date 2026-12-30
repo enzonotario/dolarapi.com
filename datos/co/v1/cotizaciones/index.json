@@ -2,57 +2,57 @@
   {
     "moneda": "USD",
     "nombre": "Dólar",
-    "compra": 3425.97,
-    "venta": 3429.47,
+    "compra": 3479.69,
+    "venta": 3483.19,
     "ultimoCierre": 3426.04,
-    "fechaActualizacion": "2026-12-30T12:08:16.527Z"
+    "fechaActualizacion": "2026-12-30T20:07:54.459Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
-    "compra": 3522.1,
-    "venta": 3781.5,
+    "compra": 3496.8,
+    "venta": 3756.2,
     "ultimoCierre": 3651.8,
-    "fechaActualizacion": "2026-12-30T12:08:21.937Z"
+    "fechaActualizacion": "2026-12-30T20:07:59.364Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real Brasileño",
-    "compra": 602.97,
-    "venta": 603.59,
+    "compra": 606.89,
+    "venta": 607.5,
     "ultimoCierre": 602.98,
-    "fechaActualizacion": "2026-12-30T12:08:26.540Z"
+    "fechaActualizacion": "2026-12-30T20:08:05.422Z"
   },
   {
     "moneda": "MXN",
     "nombre": "Peso Mexicano",
-    "compra": 171.85,
-    "venta": 172.03,
+    "compra": 173.52,
+    "venta": 173.7,
     "ultimoCierre": 172.15,
-    "fechaActualizacion": "2026-12-30T12:08:31.460Z"
+    "fechaActualizacion": "2026-12-30T20:08:10.333Z"
   },
   {
     "moneda": "CLP",
     "nombre": "Peso Chileno",
-    "compra": 3.3505,
-    "venta": 3.3539,
+    "compra": 3.4015,
+    "venta": 3.4049,
     "ultimoCierre": 3.3399,
-    "fechaActualizacion": "2026-12-30T12:08:35.907Z"
+    "fechaActualizacion": "2026-12-30T20:08:14.211Z"
   },
   {
     "moneda": "PEN",
     "nombre": "Sol Peruano",
-    "compra": 976.34,
-    "venta": 977.34,
+    "compra": 992.01,
+    "venta": 993.01,
     "ultimoCierre": 980.72,
-    "fechaActualizacion": "2026-12-30T12:08:40.361Z"
+    "fechaActualizacion": "2026-12-30T20:08:18.207Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
-    "compra": 2.1025,
-    "venta": 2.1046,
+    "compra": 2.1367,
+    "venta": 2.1389,
     "ultimoCierre": 2.1025,
-    "fechaActualizacion": "2026-12-30T12:08:44.634Z"
+    "fechaActualizacion": "2026-12-30T20:08:22.495Z"
   }
 ]
