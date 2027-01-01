@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "moneda": "USD",
+    "nombre": "Dólar",
+    "compra": 19.9615,
+    "venta": 19.968,
+    "fix": 20.0343,
+    "fechaActualizacion": "2026-12-31T00:00:00.000Z"
+  }
+]
