@@ -4,55 +4,55 @@
     "nombre": "Dólar",
     "compra": 3469.81,
     "venta": 3473.31,
-    "ultimoCierre": 3479.99,
-    "fechaActualizacion": "2026-12-31T20:07:28.240Z"
+    "ultimoCierre": 3471.56,
+    "fechaActualizacion": "2027-01-01T12:07:21.924Z"
   },
   {
     "moneda": "EUR",
     "nombre": "Euro",
     "compra": 3543.7,
     "venta": 3803.1,
-    "ultimoCierre": 3626.5,
-    "fechaActualizacion": "2026-12-31T20:07:32.615Z"
+    "ultimoCierre": 3673.4,
+    "fechaActualizacion": "2027-01-01T12:07:26.568Z"
   },
   {
     "moneda": "BRL",
     "nombre": "Real Brasileño",
     "compra": 606.53,
     "venta": 607.14,
-    "ultimoCierre": 608.3,
-    "fechaActualizacion": "2026-12-31T20:07:36.761Z"
+    "ultimoCierre": 606.83,
+    "fechaActualizacion": "2027-01-01T12:07:30.712Z"
   },
   {
     "moneda": "MXN",
     "nombre": "Peso Mexicano",
-    "compra": 173.02,
-    "venta": 173.19,
-    "ultimoCierre": 173.88,
-    "fechaActualizacion": "2026-12-31T20:07:40.956Z"
+    "compra": 173.24,
+    "venta": 173.42,
+    "ultimoCierre": 173.32,
+    "fechaActualizacion": "2027-01-01T12:07:35.479Z"
   },
   {
     "moneda": "CLP",
     "nombre": "Peso Chileno",
     "compra": 3.3918,
     "venta": 3.3952,
-    "ultimoCierre": 3.4017,
-    "fechaActualizacion": "2026-12-31T20:07:44.469Z"
+    "ultimoCierre": 3.3935,
+    "fechaActualizacion": "2027-01-01T12:07:39.695Z"
   },
   {
     "moneda": "PEN",
     "nombre": "Sol Peruano",
     "compra": 990.47,
     "venta": 991.47,
-    "ultimoCierre": 992.1,
-    "fechaActualizacion": "2026-12-31T20:07:48.793Z"
+    "ultimoCierre": 990.97,
+    "fechaActualizacion": "2027-01-01T12:07:43.784Z"
   },
   {
     "moneda": "ARS",
     "nombre": "Peso Argentino",
     "compra": 2.1306,
     "venta": 2.1328,
-    "ultimoCierre": 2.1369,
-    "fechaActualizacion": "2026-12-31T20:07:52.868Z"
+    "ultimoCierre": 2.1317,
+    "fechaActualizacion": "2027-01-01T12:07:48.198Z"
   }
 ]
